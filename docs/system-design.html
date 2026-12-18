@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stotion — Design System</title>
+<style>
+:root{
+  --bg:#0E1116; --surface:#171B22; --border:#2A303B;
+  --text:#F2F4F8; --muted:#9AA3B2; --accent:#4ADE80; --on-accent:#0B1220; --error:#F87171;
+  --r-card:16px; --r-pill:12px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+.wrap{max-width:1120px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:32px;margin:0 0 4px}
+h2{font-size:20px;margin:0 0 16px;font-weight:500}
+h3{font-size:14px;margin:24px 0 8px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+p.sub{color:var(--muted);margin:0 0 8px;font-size:15px}
+section{margin-top:48px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.swatch{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:12px}
+.chip{height:64px;border-radius:12px;border:1px solid var(--border);margin-bottom:10px}
+.swatch b{display:block;font-size:14px;font-weight:500}
+.swatch span{display:block;font-size:13px;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace}
+.types{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);overflow:hidden}
+.trow{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 16px;border-bottom:1px solid var(--border)}
+.trow:last-child{border-bottom:0}
+.trow small{color:var(--muted);font-size:12px;white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace}
+.t-greet{font-size:28px;font-weight:700}
+.t-title{font-size:16px;font-weight:500;color:var(--muted)}
+.t-day{font-size:12px;font-weight:500;color:var(--muted)}
+.t-date{font-size:16px;font-weight:700}
+.t-habit{font-size:16px;font-weight:500}
+.t-streak{font-size:13px;color:var(--muted)}
+.t-empty{font-size:16px;color:var(--muted)}
+.t-btn{font-size:15px;font-weight:500}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;align-items:start}
+.phone{background:var(--bg);border:1px solid var(--border);border-radius:28px;padding:24px 16px 20px;display:flex;flex-direction:column;gap:24px;min-height:620px;position:relative}
+.greet{font-size:28px;font-weight:700;line-height:1.2}
+.greet-title{font-size:16px;font-weight:500;color:var(--muted);margin-top:2px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{height:64px;border-radius:var(--r-pill);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:12px;font-weight:500;user-select:none}
+.day .num{font-size:16px;font-weight:700;color:inherit}
+.day.today{color:var(--text)}
+.day.today .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);margin-top:2px}
+.day.selected{background:var(--accent);color:var(--on-accent)}
+.day.future{opacity:.4}
+.list{display:flex;flex-direction:column;gap:8px}
+.card{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:12px 16px;min-height:60px;cursor:pointer}
+.card .box{width:28px;height:28px;border-radius:50%;border:2px solid var(--muted);flex:0 0 28px;display:flex;align-items:center;justify-content:center}
+.card .name{font-size:16px;font-weight:500;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.card .streak{font-size:13px;color:var(--muted)}
+.card.done{border-color:var(--accent)}
+.card.done .box{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.card.done .name{opacity:.7}
+.fab{position:absolute;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.35);font-size:28px;font-weight:500}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:var(--muted);font-size:16px;padding:40px 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font:500 15px Roboto,system-ui,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.snack{background:var(--error);color:#1a0b0b;border-radius:12px;padding:12px 16px;font-size:14px;font-weight:500}
+.spec{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:16px}
+.spec dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;font-size:14px}
+.spec dt{color:var(--muted)}
+.spec dd{margin:0;font-family:ui-monospace,Menlo,Consolas,monospace}
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.state{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:12px;text-align:center;font-size:12px;color:var(--muted)}
+.state .day{width:44px;margin:0 auto 8px}
+.notes{margin:0;padding-left:20px;color:var(--muted);font-size:15px}
+.notes li{margin:6px 0}
+code{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:13px}
+.gapbar{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.gapbar div{background:var(--surface);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Stotion — Design System</h1>
+  <p class="sub">Tela Hábitos · tema escuro fixo · documento 4 (Briefing de Design) v1.1</p>
+
+  <section>
+    <h2>1. Cores dominantes</h2>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:#0E1116"></div><b>Fundo</b><span>#0E1116</span></div>
+      <div class="swatch"><div class="chip" style="background:#171B22"></div><b>Card</b><span>#171B22</span></div>
+      <div class="swatch"><div class="chip" style="background:#2A303B"></div><b>Borda</b><span>#2A303B</span></div>
+      <div class="swatch"><div class="chip" style="background:#F2F4F8"></div><b>Texto principal</b><span>#F2F4F8</span></div>
+      <div class="swatch"><div class="chip" style="background:#9AA3B2"></div><b>Texto secundário</b><span>#9AA3B2</span></div>
+      <div class="swatch"><div class="chip" style="background:#4ADE80"></div><b>Destaque</b><span>#4ADE80</span></div>
+      <div class="swatch"><div class="chip" style="background:#0B1220"></div><b>Texto sobre destaque</b><span>#0B1220</span></div>
+      <div class="swatch"><div class="chip" style="background:#F87171"></div><b>Erro</b><span>#F87171</span></div>
+    </div>
+    <h3>Regras</h3>
+    <ul class="notes">
+      <li>Contraste mínimo AA: 4,5:1 em texto e 3:1 em texto grande e ícones.</li>
+      <li>O destaque só aparece em ação concluída (check-in) e dia selecionado.</li>
+      <li>Estado nunca só por cor: caixa vazada vira caixa com ✓.</li>
+      <li>Nenhuma cor fixa em widget. Tudo vem de <code>ThemeData</code> / <code>ColorScheme</code>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Tipografia (Roboto, fonte do sistema)</h2>
+    <div class="types">
+      <div class="trow"><span class="t-greet">Bom dia, Ana</span><small>28 · Bold · #F2F4F8</small></div>
+      <div class="trow"><span class="t-title">Hábitos</span><small>16 · Medium · #9AA3B2</small></div>
+      <div class="trow"><span class="t-day">Seg</span><small>12 · Medium · secundário</small></div>
+      <div class="trow"><span class="t-date">14</span><small>16 · Bold · principal</small></div>
+      <div class="trow"><span class="t-habit">Beber água</span><small>16 · Medium · #F2F4F8</small></div>
+      <div class="trow"><span class="t-streak">Sequência: 3</span><small>13 · Regular · #9AA3B2</small></div>
+      <div class="trow"><span class="t-empty">Você ainda não tem hábitos</span><small>16 · Regular · #9AA3B2</small></div>
+      <div class="trow"><span class="t-btn" style="color:var(--on-accent);background:var(--accent);border-radius:8px;padding:2px 12px">Criar primeiro hábito</span><small>15 · Medium · sobre destaque</small></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Tela Hábitos — layout</h2>
+    <div class="cols">
+      <div class="phone">
+        <div>
+          <div class="greet">Bom dia, Ana</div>
+          <div class="greet-title">Hábitos</div>
+        </div>
+        <div class="days">
+          <div class="day"><span>Seg</span><span class="num">14</span></div>
+          <div class="day"><span>Ter</span><span class="num">15</span></div>
+          <div class="day"><span>Qua</span><span class="num">16</span></div>
+          <div class="day"><span>Qui</span><span class="num">17</span></div>
+          <div class="day today selected"><span>Sex</span><span class="num">18</span></div>
+          <div class="day future"><span>Sáb</span><span class="num">19</span></div>
+          <div class="day future"><span>Dom</span><span class="num">20</span></div>
+        </div>
+        <div class="list">
+          <div class="card done">
+            <div class="box">✓</div>
+            <div><div class="name">Beber água</div><div class="streak">Sequência: 3</div></div>
+          </div>
+          <div class="card">
+            <div class="box"></div>
+            <div><div class="name">Ler 10 páginas</div><div class="streak">Sequência: 0</div></div>
+          </div>
+          <div class="card">
+            <div class="box"></div>
+            <div><div class="name">Treinar</div><div class="streak">Sequência: 12</div></div>
+          </div>
+        </div>
+        <div class="fab">+</div>
+      </div>
+      <div>
+        <h3>Medidas</h3>
+        <div class="spec">
+          <dl>
+            <dt>Margem lateral</dt><dd>16</dd>
+            <dt>Espaço entre seções</dt><dd>24</dd>
+            <dt>Espaço entre cards</dt><dd>8</dd>
+            <dt>Card: padding</dt><dd>12 x 16</dd>
+            <dt>Card: altura mínima</dt><dd>60</dd>
+            <dt>Card: raio</dt><dd>16</dd>
+            <dt>Dia: tamanho</dt><dd>44 x 64</dd>
+            <dt>Dia: raio</dt><dd>12</dd>
+            <dt>Alvo de toque</dt><dd>≥ 48 x 48</dd>
+            <dt>FAB</dt><dd>56 x 56 · raio 28</dd>
+            <dt>Caixa de check-in</dt><dd>28 · borda 2</dd>
+          </dl>
+        </div>
+        <h3>Grade (múltiplos de 4)</h3>
+        <div class="gapbar">
+          <div style="width:16px;height:16px">4</div>
+          <div style="width:24px;height:24px">8</div>
+          <div style="width:32px;height:32px">12</div>
+          <div style="width:40px;height:40px">16</div>
+          <div style="width:56px;height:56px">24</div>
+          <div style="width:72px;height:72px">32</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Cards</h2>
+    <div class="cols">
+      <div>
+        <h3>Não feito</h3>
+        <div class="list">
+          <div class="card"><div class="box"></div><div><div class="name">Ler 10 páginas</div><div class="streak">Sequência: 0</div></div></div>
+        </div>
+      </div>
+      <div>
+        <h3>Feito</h3>
+        <div class="list">
+          <div class="card done"><div class="box">✓</div><div><div class="name">Beber água</div><div class="streak">Sequência: 3</div></div></div>
+        </div>
+      </div>
+      <div>
+        <h3>Nome longo (2 linhas)</h3>
+        <div class="list">
+          <div class="card"><div class="box"></div><div><div class="name">Estudar alemão por trinta minutos todos os dias</div><div class="streak">Sequência: 5</div></div></div>
+        </div>
+      </div>
+    </div>
+    <ul class="notes" style="margin-top:16px">
+      <li>Feito: borda na cor de destaque, caixa preenchida com ✓ e nome com 70% de opacidade. O card não some e não muda de lugar.</li>
+      <li>Toque no card inteiro alterna o check-in. Animação da caixa: 150 ms.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>5. Seletor de dia</h2>
+    <div class="states">
+      <div class="state"><div class="day"><span>Ter</span><span class="num">15</span></div>Passado</div>
+      <div class="state"><div class="day today"><span>Qui</span><span class="num">17</span><span class="dot"></span></div>Hoje (não selecionado)</div>
+      <div class="state"><div class="day today selected"><span>Sex</span><span class="num">18</span></div>Selecionado (hoje)</div>
+      <div class="state"><div class="day selected"><span>Qua</span><span class="num">16</span></div>Selecionado (passado)</div>
+      <div class="state"><div class="day future"><span>Sáb</span><span class="num">19</span></div>Futuro · sem toque</div>
+    </div>
+    <ul class="notes" style="margin-top:16px">
+      <li>Faixa horizontal com os 7 dias da semana atual (Seg a Dom). Rola na horizontal se não couber.</li>
+      <li>No dia de hoje selecionado, o ponto some. Transição: 150 ms.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. Botões, vazio e erro</h2>
+    <div class="cols">
+      <div>
+        <h3>Botão + (flutuante)</h3>
+        <div style="position:relative;height:100px;background:var(--bg);border:1px solid var(--border);border-radius:16px">
+          <div class="fab" style="position:absolute">+</div>
+        </div>
+        <h3>Botões de vazio</h3>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn">Criar primeiro hábito</button>
+          <button class="btn ghost">Cancelar</button>
+        </div>
+      </div>
+      <div>
+        <h3>Estado vazio — sem hábitos</h3>
+        <div class="empty" style="background:var(--surface);border:1px solid var(--border);border-radius:16px">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#9AA3B2" stroke-width="1.6" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9l2 2 4-4M8 15h8"/></svg>
+          <span>Você ainda não tem hábitos</span>
+          <button class="btn">Criar primeiro hábito</button>
+        </div>
+        <h3>Estado vazio — sem hábitos no dia</h3>
+        <div class="empty" style="background:var(--surface);border:1px solid var(--border);border-radius:16px">
+          <span>Nenhum hábito neste dia</span>
+          <button class="btn">Criar hábito</button>
+        </div>
+        <h3>Erro ao gravar</h3>
+        <div class="snack">Não foi possível salvar. Tente novamente.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>7. Acessibilidade</h2>
+    <ul class="notes">
+      <li>Contraste AA em todo texto e ícone.</li>
+      <li>Alvo de toque de 48 x 48 no mínimo (o card inteiro conta para a caixa de check-in).</li>
+      <li>Leitor de tela no card: “Beber água, feito, sequência 3”. No dia: “Sexta, 18 de dezembro, hoje, selecionado”.</li>
+      <li>Texto do sistema até 1,3x sem cortar conteúdo. Nome da pessoa no cabeçalho: até 2 linhas com reticências.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>8. Preparação para o modo claro (futuro)</h2>
+    <ul class="notes">
+      <li>Este design system cobre só o tema escuro.</li>
+      <li>Todas as cores saem do tema. Uma paleta clara seguirá o mesmo formato da seção 1.</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>
