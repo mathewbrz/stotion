@@ -1,7 +1,7 @@
 # Stotion — Esquema do Back-end
 
 Versão: 1.0 — 18/12/2026
-Status: em aprovação
+Status: aprovado
 
 ## 1. Escopo e aviso de nome
 
