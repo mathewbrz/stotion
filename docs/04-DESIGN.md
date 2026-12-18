@@ -1,7 +1,7 @@
 # Stotion — Briefing de Design
 
-Versão: 1.2 — 18/12/2026
-Status: em aprovação
+Versão: 1.3 — 18/12/2026
+Status: aprovado com revisão — fonte Xmind até chegar a tela de referência
 Escopo atual: tela principal **Hábitos** em tema escuro. Telas de formulário e tutorial ficam para depois.
 
 ## 1. Direção visual
@@ -37,13 +37,16 @@ Escopo atual: tela principal **Hábitos** em tema escuro. Telas de formulário e
 Regras:
 
 - Contraste mínimo AA (4,5:1 para texto comum, 3:1 para texto grande e ícones).
-- A cor de destaque não é a única forma de indicar estado. A caixa de check-in muda de forma (vazada para marcada com ✓).
+- A cor de destaque não é a única forma de indicar estado.
+A caixa de check-in muda de forma (vazada para marcada com ✓).
 - Nenhuma cor fixa dentro de widget. Tudo vem de `ColorScheme` / `ThemeData`, para permitir o modo claro no futuro.
 
 ## 3. Tipografia (proposta)
 
-- Fonte: Roboto, do sistema Android. Sem fonte extra.
-- Pesos: Regular (400), Medium (500) e Bold (700).
+- Fonte: **Xmind**, embutida no app (arquivos TTF + licença OFL 1.1 no repositório). Escolhida entre as 5 candidatas testadas: tem 9 pesos (100 a 900), é geométrica e humanista, calma e legível em texto pequeno.
+- Pesos usados: Regular (400), Medium (500) e Bold (700). Os outros pesos ficam disponíveis para o futuro.
+- Sem dependência nova: a fonte vai como arquivo e é declarada em `pubspec.yaml`.
+- Se a tela de referência pedir outra fonte, a troca é só o arquivo e a família no tema.
 
 | Elemento | Tamanho | Peso | Cor |
 | --- | --- | --- | --- |
@@ -75,41 +78,43 @@ De cima para baixo:
 
 1. **Cabeçalho** (margem superior 24):
    - Saudação em 28 Bold: "Bom dia, Ana", "Boa tarde, Ana" ou "Boa noite, Ana". Sem nome salvo: "Bom dia", "Boa tarde" ou "Boa noite".
-   - Título "Hábitos" em 16 Medium, logo abaixo, na cor secundária.
+- Título "Hábitos" em 16 Medium, logo abaixo, na cor secundária.
 2. **Seletor de dia** (24 abaixo do cabeçalho):
    - Faixa horizontal com 7 itens, um por dia da semana atual, da esquerda para a direita: Seg a Dom.
    - Cada item é uma pílula vertical com o dia abreviado em cima ("Seg") e o número da data embaixo ("14").
-   - Tamanho do item: 44 de largura por 64 de altura. Espaço entre itens: 8.
+- Tamanho do item: 44 de largura por 64 de altura. Espaço entre itens: 8.
    - Se a largura da tela não comportar os 7, a faixa rola na horizontal.
 3. **Lista de hábitos** (24 abaixo do seletor):
    - Itens em card, um por hábito agendado para o dia selecionado.
    - Toque no card inteiro alterna o check-in.
-4. **Botão +**: botão flutuante circular no canto inferior direito, 56 x 56, ícone de adicionar na cor de texto sobre destaque, fundo na cor de destaque. Sombra suave.
+4.
+**Botão +**: botão flutuante circular no canto inferior direito, 56 x 56, ícone de adicionar na cor de texto sobre destaque, fundo na cor de destaque. Sombra suave.
 5. **Barra de rolagem:** só a lista rola. Cabeçalho e seletor ficam fixos no topo.
 
 ## 6. Componentes
 
 ### Item de hábito (card)
 
-- Fundo: superfície de item. Borda de 1 na cor de borda. Raio 16.
+- Fundo: superfície de item. Borda de 1 na cor de borda.
+Raio 16.
 - Da esquerda para a direita:
   1. **Caixa de check-in**: círculo de 28 de diâmetro.
      - Não feito: círculo vazado, borda de 2 na cor secundária.
      - Feito: círculo preenchido na cor de destaque, com ✓ na cor de texto sobre destaque.
   2. **Coluna de texto** (ocupa o espaço restante):
-     - Nome do hábito em 16 Medium, até 2 linhas, com reticências depois.
+- Nome do hábito em 16 Medium, até 2 linhas, com reticências depois.
      - Streak em 13 Regular, cor secundária: "Sequência: 3".
 - Quando feito: o card ganha borda na cor de destaque e o nome fica com 70% de opacidade. O card não some e não muda de lugar.
 - Animação: a caixa preenche em 150 ms. Nada além disso.
 
 ### Seletor de dia
-
 | Estado | Visual |
 | --- | --- |
 | Normal (passado) | Fundo transparente, texto secundário |
 | Hoje (não selecionado) | Fundo transparente, texto principal, um ponto pequeno na cor de destaque abaixo do número |
 | Selecionado | Fundo na cor de destaque, texto na cor de texto sobre destaque |
-| Futuro | Texto secundário com 40% de opacidade. Não aceita toque |
+| Futuro | Texto secundário com 40% de opacidade.
+Não aceita toque |
 
 - Selecionado + hoje: fundo na cor de destaque e o ponto some ou fica escuro. Proposta: o ponto some, pois o fundo já indica.
 - Transição de seleção: 150 ms.
@@ -126,10 +131,10 @@ De cima para baixo:
 
 ## 7. Estados vazios
 
-- **Nenhum hábito criado:** ícone simples de Material (ex.: `checklist`) em 48, cor secundária, acima do texto "Você ainda não tem hábitos". Abaixo, botão **Criar primeiro hábito**. Centralizado na área entre o seletor e o botão +.
+- **Nenhum hábito criado:** ícone simples de Material
+(ex.: `checklist`) em 48, cor secundária, acima do texto "Você ainda não tem hábitos". Abaixo, botão **Criar primeiro hábito**. Centralizado na área entre o seletor e o botão +.
 - **Nenhum hábito no dia selecionado:** mesmo arranjo, ícone `event_busy`, texto "Nenhum hábito neste dia" e botão **Criar hábito**.
 - Sem ilustrações e sem imagens.
-
 ## 8. Feedback e erros
 
 - Falha ao gravar: barra de aviso (SnackBar) na parte de baixo, fundo de erro, texto claro: "Não foi possível salvar. Tente novamente." Duração de 4 segundos.
@@ -146,7 +151,8 @@ De cima para baixo:
 ## 10. Modo claro (futuro)
 
 - O briefing é só do tema escuro.
-- Para preparar o modo claro: todas as cores vêm do tema, e nenhum widget usa cor literal. Uma paleta clara será definida depois no mesmo formato da seção 2.
+- Para preparar o modo claro: todas as cores vêm do tema, e nenhum widget usa cor literal.
+Uma paleta clara será definida depois no mesmo formato da seção 2.
 
 ## 11. Fora deste briefing
 
@@ -155,11 +161,11 @@ De cima para baixo:
 - Modo claro, ícones por hábito, cores por hábito, ilustrações e animações elaboradas.
 - Navegação para semanas anteriores.
 
-## 12. Decisões propostas para aprovação
+## 12. Decisões aprovadas
 
 - Paleta da seção 2, com destaque verde-menta `#4ADE80`.
 - Fundo `#0E1116` com grade de pontos discretos: 1 px a cada 24 px, cor `#2A303B` a 60% de opacidade, fixo atrás do conteúdo.
-- Fonte Roboto do sistema e tamanhos da seção 3.
+- Fonte Xmind embutida (licença OFL 1.1), com os tamanhos da seção 3. A tela de referência que o usuário vai enviar pode ajustar o estilo.
 - Saudação com o nome no topo ("Bom dia, Ana") e título "Hábitos" logo abaixo.
 - Seletor de dia em pílulas na horizontal, com ponto no dia de hoje e fundo de destaque no dia selecionado.
 - Card de hábito com caixa circular à esquerda e texto à direita; feito ganha borda de destaque e nome com 70% de opacidade.
