@@ -1,6 +1,6 @@
 # Stotion — Fluxo do App
 
-Versão: 1.1 — 18/12/2026
+Versão: 1.2 — 18/12/2026
 Status: **EM CONSTRUÇÃO** — escopo atual: apenas a tela principal Hábitos.
 
 > Alteração de escopo: não existe tela Hábitos separada nem abas. Tudo fica na tela principal, chamada **Hábitos**. O formulário de criação será detalhado depois. Agora o foco é a tela principal.
@@ -16,7 +16,10 @@ Status: **EM CONSTRUÇÃO** — escopo atual: apenas a tela principal Hábitos.
 
 Elementos, de cima para baixo:
 
-1. **Título** "Hábitos".
+1. **Cabeçalho**:
+   - **Saudação** conforme a hora local do aparelho: "Bom dia" (5h a 11h59), "Boa tarde" (12h a 17h59), "Boa noite" (18h a 4h59).
+   - Título "Hábitos" logo abaixo ou ao lado da saudação.
+   - A saudação se atualiza ao abrir ou retomar o app.
 2. **Seletor de dia**: faixa horizontal com os 7 dias da semana atual (Seg a Dom) e o número da data. Ex.: "Seg 14 · Ter 15 · ... · Dom 20".
    - O dia de hoje vem destacado.
    - O dia selecionado fica marcado de forma clara.
@@ -72,6 +75,7 @@ Onboarding, tutorial, login, lembretes, metas numéricas, calendário/gráficos,
 
 ## 8. Decisões propostas para aprovação (tela principal)
 
+- Saudação no cabeçalho conforme a hora: "Bom dia", "Boa tarde" ou "Boa noite".
 - Seletor de dia em faixa horizontal com os 7 dias da semana atual.
 - Dias futuros aparecem, mas não aceitam check-in.
 - Ao abrir ou retomar o app, o dia selecionado volta para hoje.
