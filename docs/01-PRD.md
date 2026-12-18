@@ -1,7 +1,7 @@
 # Stotion — PRD (Requisitos do Produto)
 
-Versão: 1.1 — 18/12/2026
-Status: aprovado
+Versão: 1.2 — 18/12/2026
+Status: aprovado com revisão
 
 ## 1. Resumo
 
@@ -12,10 +12,11 @@ Stotion é um app Android nativo de habit tracker. O usuário cria hábitos, esc
 - Dados: só no aparelho. Sem login. Sem conta. Sem nuvem.
 - Modelo: grátis, sem anúncios e sem pagamento na versão 1.
 - Visual: tema escuro fixo na versão 1. Modo claro fica para o futuro.
+- Tela principal única, chamada **Hábitos**. Não há aba separada de lista de hábitos.
 
 ## 2. Problema
 
-Quem quer criar um hábito tem dificuldade de manter a constância. Apps de hábito costumam ter contas, nuvem, assinatura e telas demais. O Stotion resolve isso com um fluxo curto: abrir, ver o que é de hoje, marcar e ver a sequência.
+Quem quer criar um hábito tem dificuldade de manter a constância. Apps de hábito costumam ter contas, nuvem, assinatura e telas demais. O Stotion resolve isso com um fluxo curto: abrir, ver o que é do dia, marcar e ver a sequência.
 
 ## 3. Para quem é
 
@@ -38,22 +39,24 @@ Quem quer criar um hábito tem dificuldade de manter a constância. Apps de háb
 | F1 | Criar hábito | Nome do hábito + pelo menos 1 dia da semana. |
 | F2 | Editar hábito | Alterar nome e dias da semana. |
 | F3 | Excluir hábito | Remover o hábito e o histórico dele, com confirmação. |
-| F4 | Tela Hoje | Lista os hábitos agendados para o dia de hoje, em ordem. |
-| F5 | Check-in | Marcar e desmarcar o hábito como feito hoje, com um toque. |
+| F4 | Tela Hábitos | Tela principal única. Lista os hábitos agendados para o dia escolhido no seletor de dias. |
+| F5 | Check-in | Marcar e desmarcar o hábito como feito no dia escolhido, com um toque. |
 | F6 | Streak | Mostrar a sequência atual e a melhor sequência de cada hábito. |
-| F7 | Tela vazia | Quando não há hábito para hoje, mostrar mensagem e atalho para criar hábito. |
+| F7 | Tela vazia | Quando não há hábito para o dia escolhido, mostrar mensagem e atalho. |
 | F8 | Persistência local | Os dados ficam salvos no aparelho e continuam depois de fechar o app. |
 | F9 | Tema escuro | O app usa tema escuro fixo na versão 1. |
+| F10 | Seletor de dia | Escolher o dia da semana para ver e marcar hábitos de hoje ou de dias passados. |
 
 ### Regras de negócio
 
 - **Check-in:** é sim ou não por hábito por dia. Só existe para os dias da semana em que o hábito está agendado.
 - **Dia não agendado:** não conta para o streak e não quebra o streak.
-- **Dia agendado sem check-in:** quebra o streak ao fim do dia.
+- **Dia agendado sem check-in:** quebra o streak.
+- **Check-in em dia passado:** permitido. O usuário escolhe o dia no seletor e marca ou desmarca. O streak é recalculado na hora. Marcar um dia passado que faltou pode restaurar o streak.
+- **Dia futuro:** não permite check-in (proposta).
 - **Streak atual:** número de dias agendados consecutivos com check-in, contando para trás a partir de hoje. Se hoje é agendado e ainda não foi marcado, o streak de ontem continua valendo até o fim do dia.
 - **Melhor streak:** o maior streak já atingido pelo hábito.
 - **Editar dias da semana:** o streak atual e o melhor streak passam a ser calculados pelos dias atuais do hábito. Os check-ins antigos são mantidos.
-- **Check-in de dias passados:** não existe na versão 1. Só dá para marcar e desmarcar o dia de hoje.
 - **Nome do hábito:** obrigatório, de 1 a 40 caracteres. Não permite dois hábitos ativos com o mesmo nome.
 - **Limite de hábitos:** sem limite fixo na versão 1.
 - **Ordem da lista:** ordem de criação.
@@ -68,7 +71,6 @@ Quem quer criar um hábito tem dificuldade de manter a constância. Apps de háb
 - Backup e restauração.
 - Versão web e iOS.
 - Relatórios, gráficos e calendário de histórico.
-- Check-in de dias passados.
 - Hábitos com frequência semanal do tipo "3 vezes na semana".
 - Widgets de tela inicial, idiomas além do português e anúncios.
 

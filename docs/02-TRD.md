@@ -1,7 +1,7 @@
 # Stotion — TRD (Requisitos Técnicos)
 
-Versão: 1.1 — 18/12/2026
-Status: aprovado
+Versão: 1.2 — 18/12/2026
+Status: aprovado com revisão
 
 ## 1. Base já decidida
 
@@ -11,6 +11,7 @@ Status: aprovado
 - Dados só no aparelho. Sem login. Sem pagamento. Sem analytics.
 - Idioma: português do Brasil.
 - Visual: tema escuro fixo na versão 1. Modo claro fica para o futuro.
+- Tela principal única chamada Hábitos.
 
 ## 2. Peças do app
 
@@ -73,8 +74,9 @@ Regra: a regra de streak e de data fica na camada de domínio, testável sem apa
 
 - Banco SQLite local no diretório do app.
 - Tabelas: `habits` e `checkins` (detalhadas no documento 5).
+- Check-in é identificado por hábito + data (`AAAA-MM-DD`). Aceita hoje e dias passados; não aceita datas futuras.
 - Migrações: número de versão do banco e script de atualização desde a versão 1.
-- Check-in usa a data local do aparelho no formato `AAAA-MM-DD`.
+- Data local do aparelho.
 - Sem backup e sem exportação na versão 1.
 
 ### Qualidade
