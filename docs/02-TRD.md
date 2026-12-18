@@ -1,7 +1,7 @@
 # Stotion — TRD (Requisitos Técnicos)
 
-Versão: 1.0 — 18/12/2026
-Status: em aprovação
+Versão: 1.1 — 18/12/2026
+Status: aprovado
 
 ## 1. Base já decidida
 
@@ -10,6 +10,7 @@ Status: em aprovação
 - Sem web, sem iOS, sem desktop.
 - Dados só no aparelho. Sem login. Sem pagamento. Sem analytics.
 - Idioma: português do Brasil.
+- Visual: tema escuro fixo na versão 1. Modo claro fica para o futuro.
 
 ## 2. Peças do app
 
@@ -20,6 +21,7 @@ Status: em aprovação
 | Banco local | `sqflite` (SQLite) | Dados estruturados (hábitos e check-ins), consultas por data e transações. |
 | Datas | `intl` | Formatar datas e nomes de dias em pt-BR. |
 | Ícones | `Material Icons` (embutido) | Sem pacote extra. |
+| Tema | `ThemeData` escuro fixo, sem alternância | Decisão do PRD. |
 | Notificações | Fora do MVP | Lembretes ficam para a versão futura. |
 | Login / autenticação | Nenhum | Decisão do PRD: dados só no aparelho. |
 | Pagamento | Nenhum | App grátis na versão 1. |
@@ -41,9 +43,15 @@ Status: em aprovação
 ### Android
 
 - Android mínimo: 8.0 (API 26), conforme o PRD. API alvo: a padrão do Flutter stable.
-- ID do app (applicationId): `com.mathewbrz.stotion` (proposta).
+- ID do app (applicationId): `com.mathewbrz.stotion`.
 - Nome exibido: Stotion.
 - Permissões: nenhuma além das padrão. Sem internet.
+
+### Tema e visual
+
+- Tema escuro fixo na versão 1 (`ThemeData` escuro, `darkTheme`), sem opção de troca.
+- Cores e estilos ficam centralizados no tema do app, para permitir modo claro no futuro.
+- Modo claro fica fora da versão 1.
 
 ### Arquitetura
 
@@ -85,12 +93,13 @@ Regra: a regra de streak e de data fica na camada de domínio, testável sem apa
 
 ### Fora do escopo técnico da versão 1
 
-- Notificações locais, banco remoto, API, sincronização, autenticação, pagamento, analytics, tema escuro e flavors.
+- Modo claro, notificações locais, banco remoto, API, sincronização, autenticação, pagamento, analytics e flavors.
 
-## 5. Decisões propostas para aprovação
+## 5. Decisões aprovadas
 
 - `sqflite` + `provider` + `intl`, com `flutter_lints`.
 - ID do app `com.mathewbrz.stotion`.
 - Arquitetura em 3 camadas simples.
 - Assinatura com chave de debug na versão 1.
 - Distribuição só por GitHub Releases do repo público.
+- Tema escuro fixo na versão 1; modo claro no futuro.

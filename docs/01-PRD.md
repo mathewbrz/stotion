@@ -1,7 +1,7 @@
 # Stotion — PRD (Requisitos do Produto)
 
-Versão: 1.0 — 18/12/2026
-Status: em aprovação
+Versão: 1.1 — 18/12/2026
+Status: aprovado
 
 ## 1. Resumo
 
@@ -10,7 +10,8 @@ Stotion é um app Android nativo de habit tracker. O usuário cria hábitos, esc
 - Plataforma: Android nativo, Flutter + Dart.
 - Idioma: português do Brasil.
 - Dados: só no aparelho. Sem login. Sem conta. Sem nuvem.
-- Modelo: grátis, sem anúncios e sem pagamento na versão 1 (proposta).
+- Modelo: grátis, sem anúncios e sem pagamento na versão 1.
+- Visual: tema escuro fixo na versão 1. Modo claro fica para o futuro.
 
 ## 2. Problema
 
@@ -42,8 +43,9 @@ Quem quer criar um hábito tem dificuldade de manter a constância. Apps de háb
 | F6 | Streak | Mostrar a sequência atual e a melhor sequência de cada hábito. |
 | F7 | Tela vazia | Quando não há hábito para hoje, mostrar mensagem e atalho para criar hábito. |
 | F8 | Persistência local | Os dados ficam salvos no aparelho e continuam depois de fechar o app. |
+| F9 | Tema escuro | O app usa tema escuro fixo na versão 1. |
 
-### Regras de negócio (propostas)
+### Regras de negócio
 
 - **Check-in:** é sim ou não por hábito por dia. Só existe para os dias da semana em que o hábito está agendado.
 - **Dia não agendado:** não conta para o streak e não quebra o streak.
@@ -61,10 +63,10 @@ Quem quer criar um hábito tem dificuldade de manter a constância. Apps de háb
 
 - Metas numéricas e contagem (ex.: 8 copos de água). Fica para uma versão futura.
 - Lembretes e notificações. O usuário escolherá horário, repetição a cada X horas ou nenhum lembrete. Fica para depois.
+- Modo claro. Fica para uma versão futura.
 - Login, conta e sincronização entre aparelhos.
 - Backup e restauração.
 - Versão web e iOS.
-- Tema escuro.
 - Relatórios, gráficos e calendário de histórico.
 - Check-in de dias passados.
 - Hábitos com frequência semanal do tipo "3 vezes na semana".
@@ -74,17 +76,10 @@ Quem quer criar um hábito tem dificuldade de manter a constância. Apps de háb
 
 Sem análise de uso (analytics) na versão 1. O sucesso será medido de forma manual, com um grupo piloto pequeno.
 
-Metas propostas:
+Metas:
 
 1. O fluxo criar hábito → marcar check-in → ver streak funciona em até 30 segundos, sem erro.
 2. Os dados continuam salvos depois de fechar e abrir o app e depois de reiniciar o aparelho.
 3. O usuário piloto abre o app e faz check-in em pelo menos 7 dias seguidos.
 4. O usuário piloto consegue criar, editar e excluir um hábito sem ajuda.
 5. O APK instala em Android 8.0 ou superior.
-
-## 8. Decisões propostas para aprovação
-
-- App grátis, sem anúncios e sem pagamento na versão 1.
-- Hábito tem só nome e dias da semana (sem ícone e sem cor na versão 1).
-- As regras de negócio da seção 5 valem como escritas.
-- As metas de sucesso da seção 7 valem como escritas.
