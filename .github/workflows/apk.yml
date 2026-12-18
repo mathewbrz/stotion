@@ -1,0 +1,70 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, test-builds]
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verificar se o projeto Flutter existe
+        id: check
+        run: |
+          if [ -f pubspec.yaml ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Projeto Flutter ainda não existe. Build ignorado."
+          fi
+
+      - uses: actions/setup-java@v4
+        if: steps.check.outputs.ready == 'true'
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        if: steps.check.outputs.ready == 'true'
+        with:
+          channel: stable
+          cache: true
+
+      - name: Build APK
+        if: steps.check.outputs.ready == 'true'
+        id: build
+        run: |
+          flutter pub get
+          VERSION="1.0.${{ github.run_number }}"
+          flutter build apk --release --build-name="$VERSION" --build-number="${{ github.run_number }}"
+          mkdir -p dist
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/stotion-$VERSION.apk"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar artefato
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: stotion-apk-${{ github.run_number }}
+          path: dist/*.apk
+
+      - name: Publicar versão de teste (test-builds)
+        if: steps.check.outputs.ready == 'true' && github.ref == 'refs/heads/test-builds'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="test-$(date -u +%Y%m%d)-${{ github.run_number }}"
+          gh release create "$TAG" dist/*.apk --prerelease --title "Test build $TAG" --notes "APK de teste do commit ${{ github.sha }}."
+
+      - name: Publicar versão (main)
+        if: steps.check.outputs.ready == 'true' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v1.0.${{ github.run_number }}"
+          gh release create "$TAG" dist/*.apk --title "Stotion $TAG" --notes "APK do commit ${{ github.sha }}."
