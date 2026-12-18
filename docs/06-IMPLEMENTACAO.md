@@ -1,7 +1,7 @@
 # Stotion — Plano de Implementação
 
 Versão: 1.0 — 18/12/2026
-Status: em aprovação
+Status: aprovado
 
 ## 1. Visão geral
 
@@ -127,7 +127,7 @@ Sem cobertura mínima obrigatória na versão 1 (TRD). `flutter analyze` sem err
 - **Fonte Xmind:** licença OFL 1.1 vai junto no repositório; troca de fonte é só arquivo e família no tema.
 - **Tela de referência:** se chegar depois da fase 3, o visual é ajustado no tema e nos widgets, sem mexer no domínio nem no banco.
 
-## 8. Decisões propostas para aprovação
+## 8. Decisões aprovadas
 
 - Construção em 7 fases (0 a 6), na ordem acima, cada uma com critério de pronto.
 - Fases 0 a 4 saem sem depender do formulário e do tutorial; fase 5 espera fechar o doc 3.

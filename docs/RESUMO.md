@@ -17,8 +17,12 @@ Habit tracker Android nativo, em Flutter + Dart, em português do Brasil. Gráti
 | 5. Back-end | Sem servidor: camada de dados local SQLite (`stotion.db`, versão 1). Tabelas `habits` (`id`, `name`, `days_mask`, datas), `checkins` (hábito + data `AAAA-MM-DD`, cascata) e `settings` (`user_name` já previsto). Streak calculado na hora, nunca gravado. Exclusão definitiva com confirmação. Sem criptografia, backup ou exportação. |
 | 6. Implementação | 7 fases (0 a 6): base, domínio, dados, tela visual, tela ligada ao banco, formulário/nome, polimento e entrega. Testes unitários de domínio, widget da tela e roteiro manual no aparelho. Cada fase vai para `test-builds` (pré-release); `main` gera Releases `v1.0.<run>`. |
 
-## Pendências antes do código
+## Status
 
-1. Tela de referência visual (usuário vai enviar).
+Todos os 6 documentos estão aprovados. O código começa na Fase 0 do doc 6.
+
+## Pendências para as próximas etapas
+
+1. Tela de referência visual (usuário vai enviar quando tiver tempo).
 2. Fechar o doc 3: formulário de criar/editar/excluir, acesso à edição e tutorial do nome.
 3. Ícone do app.
