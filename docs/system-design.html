@@ -14,7 +14,7 @@
   --r-card:16px; --r-pill:12px; --r-fab:28px;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(circle,rgba(42,48,59,.6) 1px,transparent 1.2px);background-size:24px 24px;color:var(--text);font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
 .wrap{max-width:1120px;margin:0 auto;padding:40px 16px 80px}
 h1{font-size:32px;margin:0 0 4px}
 h2{font-size:20px;margin:0 0 16px;font-weight:500}
@@ -39,7 +39,7 @@ section{margin-top:48px}
 .t-empty{font-size:16px;color:var(--muted)}
 .t-btn{font-size:15px;font-weight:500}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;align-items:start}
-.phone{background:var(--bg);border:1px solid var(--border);border-radius:28px;padding:24px 16px 20px;display:flex;flex-direction:column;gap:24px;min-height:620px;position:relative}
+.phone{background-color:var(--bg);background-image:radial-gradient(circle,rgba(42,48,59,.6) 1px,transparent 1.2px);background-size:24px 24px;border:1px solid var(--border);border-radius:28px;padding:24px 16px 20px;display:flex;flex-direction:column;gap:24px;min-height:620px;position:relative}
 .greet{font-size:28px;font-weight:700;line-height:1.2}
 .greet-title{font-size:16px;font-weight:500;color:var(--muted);margin-top:2px}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
@@ -94,12 +94,13 @@ code{background:var(--surface);border:1px solid var(--border);border-radius:6px;
 <body>
 <div class="wrap">
   <h1>Stotion — Design System</h1>
-  <p class="sub">Tela Hábitos · tema escuro fixo · documento 4 (Briefing de Design) v1.1</p>
+  <p class="sub">Tela Hábitos · tema escuro fixo · documento 4 (Briefing de Design) v1.2</p>
 
   <section>
     <h2>1. Cores dominantes</h2>
     <div class="swatches">
       <div class="swatch"><div class="chip" style="background:#0E1116"></div><b>Fundo</b><span>#0E1116</span></div>
+      <div class="swatch"><div class="chip" style="background-color:#0E1116;background-image:radial-gradient(circle,rgba(42,48,59,.6) 1px,transparent 1.2px);background-size:24px 24px"></div><b>Fundo com pontos</b><span>#0E1116 + #2A303B 60%</span></div>
       <div class="swatch"><div class="chip" style="background:#171B22"></div><b>Card</b><span>#171B22</span></div>
       <div class="swatch"><div class="chip" style="background:#2A303B"></div><b>Borda</b><span>#2A303B</span></div>
       <div class="swatch"><div class="chip" style="background:#F2F4F8"></div><b>Texto principal</b><span>#F2F4F8</span></div>
@@ -113,6 +114,7 @@ code{background:var(--surface);border:1px solid var(--border);border-radius:6px;
       <li>Contraste mínimo AA: 4,5:1 em texto e 3:1 em texto grande e ícones.</li>
       <li>O destaque só aparece em ação concluída (check-in) e dia selecionado.</li>
       <li>Estado nunca só por cor: caixa vazada vira caixa com ✓.</li>
+      <li>Fundo com grade de pontos de 1 px a cada 24 px, cor <code>#2A303B</code> com 60% de opacidade. Fixo, atrás do conteúdo.</li>
       <li>Nenhuma cor fixa em widget. Tudo vem de <code>ThemeData</code> / <code>ColorScheme</code>.</li>
     </ul>
   </section>

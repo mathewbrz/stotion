@@ -1,6 +1,6 @@
 # Stotion — Briefing de Design
 
-Versão: 1.1 — 18/12/2026
+Versão: 1.2 — 18/12/2026
 Status: em aprovação
 Escopo atual: tela principal **Hábitos** em tema escuro. Telas de formulário e tutorial ficam para depois.
 
@@ -8,6 +8,7 @@ Escopo atual: tela principal **Hábitos** em tema escuro. Telas de formulário e
 
 - Tema escuro fixo, calmo e discreto. O conteúdo manda, o visual não disputa atenção.
 - Pouco ornamento: sem imagens, sem gradientes, sem sombras fortes.
+- Fundo quase preto com uma grade de pontos muito discreta, só para dar textura e contraste.
 - Uma cor de destaque só, usada para ação concluída e seleção.
 - Cantos arredondados e bastante espaço entre os elementos.
 - Estilo: limpo, moderno, legível à noite e de dia.
@@ -24,6 +25,14 @@ Escopo atual: tela principal **Hábitos** em tema escuro. Telas de formulário e
 | Destaque (check-in feito, dia selecionado) | `#4ADE80` (verde-menta) |
 | Texto sobre o destaque | `#0B1220` |
 | Erro | `#F87171` |
+
+### Fundo com pontos
+
+- Fundo base: `#0E1116`.
+- Pontos: 1 px de diâmetro, em grade de 24 px, cor `#2A303B` com 60% de opacidade (equivale a cerca de `#20252E` sobre o fundo).
+- Fixo atrás do conteúdo: não rola e não anima.
+- Os cards são opacos (`#171B22`), então os pontos só aparecem nas margens e nos espaços entre cards.
+- Os pontos são sutis de propósito: dão contraste sem competir com o texto.
 
 Regras:
 
@@ -149,6 +158,7 @@ De cima para baixo:
 ## 12. Decisões propostas para aprovação
 
 - Paleta da seção 2, com destaque verde-menta `#4ADE80`.
+- Fundo `#0E1116` com grade de pontos discretos: 1 px a cada 24 px, cor `#2A303B` a 60% de opacidade, fixo atrás do conteúdo.
 - Fonte Roboto do sistema e tamanhos da seção 3.
 - Saudação com o nome no topo ("Bom dia, Ana") e título "Hábitos" logo abaixo.
 - Seletor de dia em pílulas na horizontal, com ponto no dia de hoje e fundo de destaque no dia selecionado.
