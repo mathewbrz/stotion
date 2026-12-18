@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stotion — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Boldonse&family=Faculty+Glyphic&family=Hubot+Sans:ital,wght@0,400..900&family=Stack+Sans+Headline:wght@400..700&family=Stack+Sans+Text:wght@400..700&family=Xmind:ital,wght@0,400;0,500;0,700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0E1116; --surface:#171B22; --border:#2A303B;
   --text:#F2F4F8; --muted:#9AA3B2; --accent:#4ADE80; --on-accent:#0B1220; --error:#F87171;
-  --r-card:16px; --r-pill:12px;
+  --r-card:16px; --r-pill:12px; --r-fab:28px;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
@@ -56,6 +59,7 @@ section{margin-top:48px}
 .card.done .name{opacity:.7}
 .fab{position:absolute;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.35);font-size:28px;font-weight:500}
 .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:var(--muted);font-size:16px;padding:40px 8px}
+.empty svg{opacity:.9}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font:500 15px Roboto,system-ui,sans-serif;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
 .snack{background:var(--error);color:#1a0b0b;border-radius:12px;padding:12px 16px;font-size:14px;font-weight:500}
@@ -66,11 +70,25 @@ section{margin-top:48px}
 .states{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
 .state{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:12px;text-align:center;font-size:12px;color:var(--muted)}
 .state .day{width:44px;margin:0 auto 8px}
+.done-mark{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on-accent);align-items:center;justify-content:center;font-weight:700}
 .notes{margin:0;padding-left:20px;color:var(--muted);font-size:15px}
 .notes li{margin:6px 0}
 code{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:13px}
 .gapbar{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
 .gapbar div{background:var(--surface);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace}
+.cand-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.cand{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:16px}
+.cand h4{margin:0 0 2px;font-size:15px;font-weight:500}
+.cand .verdict{font-size:12px;color:var(--muted);margin-bottom:12px}
+.cand .verdict.ok{color:var(--accent)}
+.cand .sample{border-top:1px solid var(--border);padding-top:12px}
+.cand .s-greet{font-size:28px;font-weight:700;line-height:1.2}
+.cand .s-title{font-size:16px;font-weight:500;color:var(--muted)}
+.cand .s-habit{font-size:16px;font-weight:500;margin-top:12px}
+.cand .s-streak{font-size:13px;color:var(--muted)}
+.cand .s-day{font-size:12px;font-weight:500;color:var(--muted);margin-top:12px}
+.cand .s-date{font-size:16px;font-weight:700}
+.cand .note{font-size:13px;color:var(--muted);margin:12px 0 0}
 </style>
 </head>
 <body>
@@ -111,6 +129,82 @@ code{background:var(--surface);border:1px solid var(--border);border-radius:6px;
       <div class="trow"><span class="t-empty">Você ainda não tem hábitos</span><small>16 · Regular · #9AA3B2</small></div>
       <div class="trow"><span class="t-btn" style="color:var(--on-accent);background:var(--accent);border-radius:8px;padding:2px 12px">Criar primeiro hábito</span><small>15 · Medium · sobre destaque</small></div>
     </div>
+  </section>
+
+  <section>
+    <h2>2b. Fontes candidatas (teste)</h2>
+    <p class="sub">As 5 fontes da lista aplicadas nos textos reais da tela. A fonte atual do briefing continua sendo a Roboto do sistema.</p>
+    <div class="cand-grid">
+      <div class="cand" style="font-family:'Xmind',sans-serif">
+        <h4>Xmind</h4>
+        <div class="verdict ok">Encaixa · 9 pesos (100–900) · OFL</div>
+        <div class="sample">
+          <div class="s-greet">Bom dia, Ana</div>
+          <div class="s-title">Hábitos</div>
+          <div class="s-habit">Beber água</div>
+          <div class="s-streak">Sequência: 3</div>
+          <div class="s-day">Seg</div>
+          <div class="s-date">14</div>
+        </div>
+        <p class="note">Geométrica e humanista, de formas abertas e arredondadas. Calma, amigável e legível em tamanho pequeno. Tem Regular, Medium e Bold.</p>
+      </div>
+      <div class="cand" style="font-family:'Stack Sans Text',sans-serif">
+        <h4>Stack Sans</h4>
+        <div class="verdict ok">Encaixa com ressalva · variável 200–700 · OFL</div>
+        <div class="sample">
+          <div class="s-greet" style="font-family:'Stack Sans Headline',sans-serif">Bom dia, Ana</div>
+          <div class="s-title">Hábitos</div>
+          <div class="s-habit">Beber água</div>
+          <div class="s-streak">Sequência: 3</div>
+          <div class="s-day">Seg</div>
+          <div class="s-date">14</div>
+        </div>
+        <p class="note">Modernista, feita para a Stack Overflow. O entalhe nas letras dá personalidade forte; usar Headline na saudação e Text no resto. Pesa um pouco contra o “sem ornamento”.</p>
+      </div>
+      <div class="cand" style="font-family:'Hubot Sans',sans-serif">
+        <h4>Hubot Sans</h4>
+        <div class="verdict ok">Encaixa com ressalva · variável 200–900 · OFL</div>
+        <div class="sample">
+          <div class="s-greet">Bom dia, Ana</div>
+          <div class="s-title">Hábitos</div>
+          <div class="s-habit">Beber água</div>
+          <div class="s-streak">Sequência: 3</div>
+          <div class="s-day">Seg</div>
+          <div class="s-date">14</div>
+        </div>
+        <p class="note">Geométrica e técnica, do GitHub. Feita para títulos; em texto pequeno fica mais fria e “de ferramenta”.</p>
+      </div>
+      <div class="cand" style="font-family:'Faculty Glyphic',sans-serif">
+        <h4>Faculty Glyphic</h4>
+        <div class="verdict">Não encaixa · 1 peso (400) · OFL</div>
+        <div class="sample">
+          <div class="s-greet">Bom dia, Ana</div>
+          <div class="s-title">Hábitos</div>
+          <div class="s-habit">Beber água</div>
+          <div class="s-streak">Sequência: 3</div>
+          <div class="s-day">Seg</div>
+          <div class="s-date">14</div>
+        </div>
+        <p class="note">Humanista com serifa entalhada, inspirada em placas de rua de Londres. Só tem Regular: não dá para separar título e texto por peso, e o detalhe incomoda em tamanho pequeno.</p>
+      </div>
+      <div class="cand" style="font-family:'Boldonse',sans-serif">
+        <h4>Boldonse</h4>
+        <div class="verdict">Não encaixa · 1 peso (400) · display · OFL</div>
+        <div class="sample">
+          <div class="s-greet">Bom dia, Ana</div>
+          <div class="s-title">Hábitos</div>
+          <div class="s-habit">Beber água</div>
+          <div class="s-streak">Sequência: 3</div>
+          <div class="s-day">Seg</div>
+          <div class="s-date">14</div>
+        </div>
+        <p class="note">Display pesada, feita para cartaz e capa. Um peso só e letras muito densas: não serve para interface nem para texto corrido.</p>
+      </div>
+    </div>
+    <ul class="notes" style="margin-top:16px">
+      <li>Todas são gratuitas, com licença OFL 1.1 (uso comercial liberado).</li>
+      <li>Usar uma fonte extra exige embutir os arquivos no app e incluir o texto da licença. A decisão atual do briefing (Roboto do sistema) não muda sem a sua aprovação.</li>
+    </ul>
   </section>
 
   <section>
