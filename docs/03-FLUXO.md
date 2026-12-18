@@ -1,6 +1,6 @@
 # Stotion — Fluxo do App
 
-Versão: 1.2 — 18/12/2026
+Versão: 1.3 — 18/12/2026
 Status: **EM CONSTRUÇÃO** — escopo atual: apenas a tela principal Hábitos.
 
 > Alteração de escopo: não existe tela Hábitos separada nem abas. Tudo fica na tela principal, chamada **Hábitos**. O formulário de criação será detalhado depois. Agora o foco é a tela principal.
@@ -11,13 +11,16 @@ Status: **EM CONSTRUÇÃO** — escopo atual: apenas a tela principal Hábitos.
 - O app abre direto nela.
 - Formulário de criação e edição: existe como destino, mas o fluxo dele fica **em construção**.
 - Abas: removidas.
+- Boas-vindas / tutorial de primeira abertura: **futuro** (em construção). Vai coletar o nome da pessoa.
 
 ## 2. Tela principal Hábitos
 
 Elementos, de cima para baixo:
 
 1. **Cabeçalho**:
-   - **Saudação** conforme a hora local do aparelho: "Bom dia" (5h a 11h59), "Boa tarde" (12h a 17h59), "Boa noite" (18h a 4h59).
+   - **Saudação com o nome**: "Bom dia, Ana" (5h a 11h59), "Boa tarde, Ana" (12h a 17h59), "Boa noite, Ana" (18h a 4h59). A hora é a local do aparelho.
+   - Sem nome salvo: mostra só "Bom dia", "Boa tarde" ou "Boa noite".
+   - O nome é salvo no aparelho, sem login. Ele será pedido na tela de boas-vindas / tutorial da primeira abertura (futura).
    - Título "Hábitos" logo abaixo ou ao lado da saudação.
    - A saudação se atualiza ao abrir ou retomar o app.
 2. **Seletor de dia**: faixa horizontal com os 7 dias da semana atual (Seg a Dom) e o número da data. Ex.: "Seg 14 · Ter 15 · ... · Dom 20".
@@ -59,11 +62,12 @@ Estados vazios:
 ## 5. Erros e limites
 
 - Falha ao gravar no banco: aviso "Não foi possível salvar. Tente novamente." e a tela é mantida.
-- Sem permissões do sistema, sem conta e sem tutorial.
-- Nome longo quebra em até duas linhas na lista.
+- Sem permissões do sistema, sem conta e sem tutorial na versão atual.
+- Nome longo quebra em até duas linhas na lista. Nome da pessoa muito longo no cabeçalho quebra em até duas linhas, com reticências.
 
 ## 6. Em construção (a definir depois)
 
+- Tela de boas-vindas / tutorial da primeira abertura, com a pergunta "Como você quer ser chamado?".
 - Formulário de criação de hábito (campos, validade, etapas).
 - Formulário de edição e exclusão de hábito.
 - Acesso ao formulário de edição a partir da tela principal.
@@ -71,11 +75,12 @@ Estados vazios:
 
 ## 7. Fora da versão 1
 
-Onboarding, tutorial, login, lembretes, metas numéricas, calendário/gráficos, arquivar sem excluir, reordenar hábitos e tema claro.
+Tutorial, login, lembretes, metas numéricas, calendário/gráficos, arquivar sem excluir, reordenar hábitos e tema claro.
 
 ## 8. Decisões propostas para aprovação (tela principal)
 
-- Saudação no cabeçalho conforme a hora: "Bom dia", "Boa tarde" ou "Boa noite".
+- Saudação com o nome conforme a hora: "Bom dia, Ana", "Boa tarde, Ana" ou "Boa noite, Ana". Sem nome salvo, só a saudação.
+- Nome pedido no tutorial de primeira abertura (futuro) e guardado no aparelho.
 - Seletor de dia em faixa horizontal com os 7 dias da semana atual.
 - Dias futuros aparecem, mas não aceitam check-in.
 - Ao abrir ou retomar o app, o dia selecionado volta para hoje.

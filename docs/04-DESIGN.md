@@ -1,8 +1,8 @@
 # Stotion — Briefing de Design
 
-Versão: 1.0 — 18/12/2026
+Versão: 1.1 — 18/12/2026
 Status: em aprovação
-Escopo atual: tela principal **Hábitos** em tema escuro. Telas de formulário ficam para depois.
+Escopo atual: tela principal **Hábitos** em tema escuro. Telas de formulário e tutorial ficam para depois.
 
 ## 1. Direção visual
 
@@ -38,7 +38,7 @@ Regras:
 
 | Elemento | Tamanho | Peso | Cor |
 | --- | --- | --- | --- |
-| Saudação ("Bom dia") | 28 | Bold | Texto principal |
+| Saudação com nome ("Bom dia, Ana") | 28 | Bold | Texto principal |
 | Título "Hábitos" | 16 | Medium | Texto secundário |
 | Dia da semana (no seletor) | 12 | Medium | Secundário (ou destaque quando selecionado) |
 | Número da data (no seletor) | 16 | Bold | Principal ou destaque |
@@ -48,6 +48,7 @@ Regras:
 | Botão principal | 15 | Medium | Conforme botão |
 
 - O app respeita o tamanho de texto do sistema até 1,3x. Acima disso, o conteúdo rola sem cortar.
+- Nome da pessoa muito longo no cabeçalho: até duas linhas, com reticências.
 
 ## 4. Grade e espaçamento
 
@@ -64,7 +65,7 @@ Regras:
 De cima para baixo:
 
 1. **Cabeçalho** (margem superior 24):
-   - Saudação em 28 Bold: "Bom dia", "Boa tarde" ou "Boa noite".
+   - Saudação em 28 Bold: "Bom dia, Ana", "Boa tarde, Ana" ou "Boa noite, Ana". Sem nome salvo: "Bom dia", "Boa tarde" ou "Boa noite".
    - Título "Hábitos" em 16 Medium, logo abaixo, na cor secundária.
 2. **Seletor de dia** (24 abaixo do cabeçalho):
    - Faixa horizontal com 7 itens, um por dia da semana atual, da esquerda para a direita: Seg a Dom.
@@ -108,6 +109,7 @@ De cima para baixo:
 
 - Sem barra de app padrão. O cabeçalho é parte da tela.
 - A saudação muda conforme a hora (ver Fluxo do App).
+- A saudação leva o nome da pessoa: "Bom dia, Ana".
 
 ### Botão principal dos estados vazios
 
@@ -115,7 +117,7 @@ De cima para baixo:
 
 ## 7. Estados vazios
 
-- **Nenhum hábito criado:** ícone simples de Material (ex.: `add_task` ou `checklist`) em 48, cor secundária, acima do texto "Você ainda não tem hábitos". Abaixo, botão **Criar primeiro hábito**. Centralizado na área entre o seletor e o botão +.
+- **Nenhum hábito criado:** ícone simples de Material (ex.: `checklist`) em 48, cor secundária, acima do texto "Você ainda não tem hábitos". Abaixo, botão **Criar primeiro hábito**. Centralizado na área entre o seletor e o botão +.
 - **Nenhum hábito no dia selecionado:** mesmo arranjo, ícone `event_busy`, texto "Nenhum hábito neste dia" e botão **Criar hábito**.
 - Sem ilustrações e sem imagens.
 
@@ -139,6 +141,7 @@ De cima para baixo:
 
 ## 11. Fora deste briefing
 
+- Tela de boas-vindas / tutorial com a pergunta do nome.
 - Formulário de criação, edição e exclusão.
 - Modo claro, ícones por hábito, cores por hábito, ilustrações e animações elaboradas.
 - Navegação para semanas anteriores.
@@ -147,7 +150,7 @@ De cima para baixo:
 
 - Paleta da seção 2, com destaque verde-menta `#4ADE80`.
 - Fonte Roboto do sistema e tamanhos da seção 3.
-- Saudação grande no topo com o título "Hábitos" logo abaixo.
+- Saudação com o nome no topo ("Bom dia, Ana") e título "Hábitos" logo abaixo.
 - Seletor de dia em pílulas na horizontal, com ponto no dia de hoje e fundo de destaque no dia selecionado.
 - Card de hábito com caixa circular à esquerda e texto à direita; feito ganha borda de destaque e nome com 70% de opacidade.
 - Botão + flutuante no canto inferior direito.
