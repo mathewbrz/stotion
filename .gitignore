@@ -1,0 +1,17 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+android/key.properties
+*.jks
+*.keystore
+
+# Artefatos
+*.apk
+*.aab
+dist/
