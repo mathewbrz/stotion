@@ -43,14 +43,14 @@ jobs:
           VERSION="1.0.${{ github.run_number }}"
           flutter build apk --release --build-name="$VERSION" --build-number="${{ github.run_number }}"
           mkdir -p dist
-          cp build/app/outputs/flutter-apk/app-release.apk "dist/stotion-$VERSION.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/sotion-$VERSION.apk"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Publicar artefato
         if: steps.check.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: stotion-apk-${{ github.run_number }}
+          name: sotion-apk-${{ github.run_number }}
           path: dist/*.apk
 
       - name: Publicar versão de teste (test-builds)
@@ -67,4 +67,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="v1.0.${{ github.run_number }}"
-          gh release create "$TAG" dist/*.apk --title "Stotion $TAG" --notes "APK do commit ${{ github.sha }}."
+          gh release create "$TAG" dist/*.apk --title "Sotion $TAG" --notes "APK do commit ${{ github.sha }}."
