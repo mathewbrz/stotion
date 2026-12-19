@@ -90,14 +90,15 @@ O card expandido mantém o cabeçalho do hábito e acrescenta uma visualização
 
 ### Ativação do card expandido
 
-- O card começa compacto com o botão `<>`.
-- Ao tocar em `<>`, o card expande e o botão vira `><`.
-- Ao tocar em `><`, o card recolhe e o botão volta para `<>`.
+- No export, cada card tem o botão `<>`/`><` no cabeçalho do card.
+- Por pedido do usuário, no app o botão `<>`/`><` fica no topo, ao lado de "Novo", e vale para todos os cards: um toque expande todos e o botão vira `><`; outro toque recolhe todos e o botão volta para `<>`.
+- Os cards não têm mais botão de expandir no próprio cabeçalho.
 
 ## Implementação no app
 
 - Tela: `lib/apresentacao/home_tela.dart`. Widgets: `lib/apresentacao/widgets/`. Tema e cores: `lib/tema/`.
 - Dados de exemplo: `lib/dados/dados_exemplo.dart` (mesmos textos, datas e números do export).
 - Fontes embutidas: Inter e Plus Jakarta Sans, com licença OFL 1.1 em `assets/fonts/`. Os arquivos são subsets (ASCII + Latin-1 + pontuação) para reduzir o tamanho do repositório.
-- O botão de check alterna o visual; a seção Concluídos abre e fecha; o seletor Semana/Mês/Ano troca a visualização de cada card; o botão `<>`/`><` expande e recolhe cada card.
-- Os botões "Recolher ou expandir" (topo) e "Novo" estão presentes como no export, mas o export não define ação para eles.
+- O botão de check alterna o visual; a seção Concluídos abre e fecha; o seletor Semana/Mês/Ano troca a visualização de cada card; o botão `<>`/`><` do topo expande e recolhe todos os cards.
+- O botão "Novo" está presente como no export, mas o export não define ação para ele.
+- A linha cinza abaixo de Concluídos foi removida por pedido do usuário.

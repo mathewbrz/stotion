@@ -25,9 +25,9 @@ class _HomeTelaState extends State<HomeTela> {
   Periodo _periodo = Periodo.semana;
   String _filtro = 'Todos';
   bool _concluidosAbertos = true;
+  bool _todosExpandidos = false;
 
   late final Map<String, bool> _checks;
-  late final Map<String, bool> _expandidos;
   late final Map<String, Set<int>> _diasSemana;
   late final Map<String, Set<int>> _diasMes;
 
@@ -35,7 +35,6 @@ class _HomeTelaState extends State<HomeTela> {
   void initState() {
     super.initState();
     _checks = {for (final h in _habitos) h.id: h.concluido};
-    _expandidos = {for (final h in _habitos) h.id: false};
     _diasSemana = {
       for (final h in _habitos) h.id: {...h.diasSemanaFeitos},
     };
@@ -64,31 +63,24 @@ class _HomeTelaState extends State<HomeTela> {
           const Positioned.fill(child: FundoPontos()),
           SafeArea(
             child: SingleChildScrollView(
-              child: Container(
-                decoration: const BoxDecoration(
-                  border: Border(
-                    bottom: BorderSide(color: Cores.bordaCabecalho, width: 1),
-                  ),
-                ),
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _construirTopo(),
-                    const SizedBox(height: 18),
-                    _construirSemana(),
-                    const SizedBox(height: 18),
-                    _construirProgresso(),
-                    const SizedBox(height: 18),
-                    _construirPeriodo(),
-                    const SizedBox(height: 10),
-                    _construirFiltros(),
-                    const SizedBox(height: 18),
-                    _construirLista(),
-                    const SizedBox(height: 20),
-                    _construirConcluidos(),
-                  ],
-                ),
+              padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _construirTopo(),
+                  const SizedBox(height: 18),
+                  _construirSemana(),
+                  const SizedBox(height: 18),
+                  _construirProgresso(),
+                  const SizedBox(height: 18),
+                  _construirPeriodo(),
+                  const SizedBox(height: 10),
+                  _construirFiltros(),
+                  const SizedBox(height: 18),
+                  _construirLista(),
+                  const SizedBox(height: 20),
+                  _construirConcluidos(),
+                ],
               ),
             ),
           ),
@@ -151,9 +143,12 @@ class _HomeTelaState extends State<HomeTela> {
           mainAxisSize: MainAxisSize.min,
           children: [
             BotaoIcone(
-              icone: Icones.chevronsUpDown,
-              onTap: () {},
-              rotulo: 'Recolher ou expandir',
+              icone: _todosExpandidos ? Icones.recolher : Icones.expandir,
+              onTap: () =>
+                  setState(() => _todosExpandidos = !_todosExpandidos),
+              rotulo: _todosExpandidos
+                  ? 'Recolher todos os cards'
+                  : 'Expandir todos os cards',
             ),
             const SizedBox(width: 8),
             BotaoNovo(onTap: () {}),
@@ -303,15 +298,12 @@ class _HomeTelaState extends State<HomeTela> {
                 key: ValueKey('card-${habito.id}'),
                 habito: habito,
                 periodo: _periodo,
-                expandido: _expandidos[habito.id]!,
+                expandido: _todosExpandidos,
                 marcado: _checks[habito.id]!,
                 diasSemana: _diasSemana[habito.id]!,
                 diasMes: _diasMes[habito.id]!,
                 onToggleCheck: () => setState(
                   () => _checks[habito.id] = !_checks[habito.id]!,
-                ),
-                onToggleExpandir: () => setState(
-                  () => _expandidos[habito.id] = !_expandidos[habito.id]!,
                 ),
                 onToggleDiaSemana: (dia) =>
                     _alternarDia(_diasSemana, habito.id, dia),

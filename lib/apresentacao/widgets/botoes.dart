@@ -49,45 +49,6 @@ class BotaoCheck extends StatelessWidget {
   }
 }
 
-/// Botão de expandir/recolher o card: `<>` fecha e `><` abre.
-class BotaoExpandir extends StatelessWidget {
-  const BotaoExpandir({
-    super.key,
-    required this.expandido,
-    required this.onTap,
-    this.rotulo,
-  });
-
-  final bool expandido;
-  final VoidCallback onTap;
-  final String? rotulo;
-
-  @override
-  Widget build(BuildContext context) {
-    return Toque(
-      rotulo: rotulo ?? (expandido ? 'Recolher card' : 'Expandir card'),
-      onTap: onTap,
-      child: Container(
-        width: 28,
-        height: 28,
-        alignment: Alignment.center,
-        decoration: const BoxDecoration(
-          color: Cores.fundoBotaoCheck,
-          borderRadius: BorderRadius.all(Radius.circular(9)),
-          border: Border.fromBorderSide(
-            BorderSide(color: Cores.bordaBotaoCheck, width: 1),
-          ),
-        ),
-        child: Icone(
-          expandido ? Icones.recolher : Icones.expandir,
-          cor: expandido ? Cores.textoPrincipal : Cores.textoSecundario,
-          tamanho: 14,
-        ),
-      ),
-    );
-  }
-}
-
 /// Botão de ícone redondo do topo (34 x 34).
 class BotaoIcone extends StatelessWidget {
   const BotaoIcone({

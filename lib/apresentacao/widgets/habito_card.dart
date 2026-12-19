@@ -19,7 +19,6 @@ class HabitoCard extends StatelessWidget {
     required this.diasSemana,
     required this.diasMes,
     required this.onToggleCheck,
-    required this.onToggleExpandir,
     required this.onToggleDiaSemana,
     required this.onToggleDiaMes,
   });
@@ -31,7 +30,6 @@ class HabitoCard extends StatelessWidget {
   final Set<int> diasSemana;
   final Set<int> diasMes;
   final VoidCallback onToggleCheck;
-  final VoidCallback onToggleExpandir;
   final ValueChanged<int> onToggleDiaSemana;
   final ValueChanged<int> onToggleDiaMes;
 
@@ -42,9 +40,7 @@ class HabitoCard extends StatelessWidget {
         habito: habito,
         mostrarProgresso: expandido,
         marcado: marcado,
-        expandido: expandido,
         onToggleCheck: onToggleCheck,
-        onToggleExpandir: onToggleExpandir,
       ),
     ];
 
@@ -116,17 +112,13 @@ class _CabecalhoHabito extends StatelessWidget {
     required this.habito,
     required this.mostrarProgresso,
     required this.marcado,
-    required this.expandido,
     required this.onToggleCheck,
-    required this.onToggleExpandir,
   });
 
   final Habito habito;
   final bool mostrarProgresso;
   final bool marcado;
-  final bool expandido;
   final VoidCallback onToggleCheck;
-  final VoidCallback onToggleExpandir;
 
   @override
   Widget build(BuildContext context) {
@@ -159,8 +151,6 @@ class _CabecalhoHabito extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(width: 8),
-        BotaoExpandir(expandido: expandido, onTap: onToggleExpandir),
         const SizedBox(width: 8),
         BotaoCheck(
           marcado: marcado,

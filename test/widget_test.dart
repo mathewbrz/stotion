@@ -4,7 +4,7 @@ import 'package:sotion/apresentacao/widgets/botoes.dart';
 import 'package:sotion/main.dart';
 
 void main() {
-  testWidgets('home segue a referência e alterna período e card expandido',
+  testWidgets('home segue a referência e alterna período e cards expandidos',
       (tester) async {
     tester.view.physicalSize = const Size(390 * 3, 844 * 3);
     tester.view.devicePixelRatio = 3.0;
@@ -21,31 +21,41 @@ void main() {
     expect(find.text('Concluídos (1)'), findsOneWidget);
     expect(find.text('Hidratação 2L'), findsOneWidget);
 
-    // Período Mês: card compacto ainda não mostra o calendário.
+    Finder botaoExpandirTodos() => find.byWidgetPredicate(
+          (w) => w is BotaoIcone && w.rotulo == 'Expandir todos os cards',
+        );
+    Finder botaoRecolherTodos() => find.byWidgetPredicate(
+          (w) => w is BotaoIcone && w.rotulo == 'Recolher todos os cards',
+        );
+
+    // Período Mês: cards compactos ainda não mostram o calendário.
     await tester.tap(find.text('Mês'));
     await tester.pumpAndSettle();
     expect(find.text('Dezembro 2026'), findsNothing);
 
-    // Botão <> expande; o calendário e o rodapé aparecem.
-    await tester.tap(find.byType(BotaoExpandir).first);
+    // Botão do topo expande todos os cards de uma vez.
+    await tester.tap(botaoExpandirTodos());
     await tester.pumpAndSettle();
-    expect(find.text('Dezembro 2026'), findsOneWidget);
-    expect(find.textContaining('13 de 31', findRichText: true), findsOneWidget);
+    expect(find.text('Dezembro 2026'), findsNWidgets(2));
+    expect(
+      find.textContaining('13 de 31', findRichText: true),
+      findsNWidgets(2),
+    );
 
-    // Botão >< recolhe.
-    await tester.tap(find.byType(BotaoExpandir).first);
+    // Botão do topo recolhe todos os cards.
+    await tester.tap(botaoRecolherTodos());
     await tester.pumpAndSettle();
     expect(find.text('Dezembro 2026'), findsNothing);
 
     // Período Ano: mapa de calor com o rodapé do export.
     await tester.tap(find.text('Ano'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(BotaoExpandir).first);
+    await tester.tap(botaoExpandirTodos());
     await tester.pumpAndSettle();
-    expect(find.text('2026'), findsOneWidget);
+    expect(find.text('2026'), findsNWidgets(2));
     expect(
       find.textContaining('194 de 365', findRichText: true),
-      findsOneWidget,
+      findsNWidgets(2),
     );
 
     // Botão de concluídos recolhe a lista.
