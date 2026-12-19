@@ -10,6 +10,7 @@ Habit tracker Android nativo, feito em Flutter + Dart.
 - `docs/04-DESIGN.md` — Briefing de design
 - `docs/05-BACKEND.md` — Esquema do back-end
 - `docs/06-IMPLEMENTACAO.md` — Plano de implementação
+- `docs/RESUMO.md` — Resumo de 1 página com as decisões dos 6 documentos
 
 Os documentos são escritos em ordem e aprovados um por um antes do código.
 
