@@ -1,4 +1,4 @@
-# Stotion — TRD (Requisitos Técnicos)
+# Sotion — TRD (Requisitos Técnicos)
 
 Versão: 1.2 — 18/12/2026
 Status: aprovado com revisão
@@ -44,8 +44,8 @@ Status: aprovado com revisão
 ### Android
 
 - Android mínimo: 8.0 (API 26), conforme o PRD. API alvo: a padrão do Flutter stable.
-- ID do app (applicationId): `com.mathewbrz.stotion`.
-- Nome exibido: Stotion.
+- ID do app (applicationId): `com.mathewbrz.sotion`.
+- Nome exibido: Sotion.
 - Permissões: nenhuma além das padrão. Sem internet.
 
 ### Tema e visual
@@ -88,7 +88,7 @@ Regra: a regra de streak e de data fica na camada de domínio, testável sem apa
 
 ### Build e entrega
 
-- `main`: cada push gera Release `v1.0.<run>` com `app-release.apk` renomeado para `stotion-<versão>.apk`.
+- `main`: cada push gera Release `v1.0.<run>` com `app-release.apk` renomeado para `sotion-<versão>.apk`.
 - `test-builds`: cada push gera pré-release `test-<data>-<run>` com o APK de teste.
 - Versão do app: `build-name` = `1.0.<run>`, `build-number` = `<run>` do GitHub Actions.
 - Assinatura: chave de debug do Flutter na versão 1, suficiente para instalar por fora da Play Store. Chave própria fica para publicação na Play Store.
@@ -100,7 +100,7 @@ Regra: a regra de streak e de data fica na camada de domínio, testável sem apa
 ## 5. Decisões aprovadas
 
 - `sqflite` + `provider` + `intl`, com `flutter_lints`.
-- ID do app `com.mathewbrz.stotion`.
+- ID do app `com.mathewbrz.sotion`.
 - Arquitetura em 3 camadas simples.
 - Assinatura com chave de debug na versão 1.
 - Distribuição só por GitHub Releases do repo público.

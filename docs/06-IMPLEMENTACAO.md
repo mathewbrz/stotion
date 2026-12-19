@@ -1,4 +1,4 @@
-# Stotion — Plano de Implementação
+# Sotion — Plano de Implementação
 
 Versão: 1.0 — 18/12/2026
 Status: aprovado
@@ -23,7 +23,7 @@ Fontes e arquivos da Xmind (TTF + licença OFL 1.1) entram na fase 0. Baixar da 
 
 ### Fase 0 — Base do projeto
 
-- Criar o projeto Flutter com ID `com.mathewbrz.stotion`, nome exibido "Stotion", Android mínimo API 26.
+- Criar o projeto Flutter com ID `com.mathewbrz.sotion`, nome exibido "Sotion", Android mínimo API 26.
 - `pubspec.yaml` com as dependências do TRD (`sqflite`, `path`, `provider`, `intl`; `flutter_test`, `flutter_lints`).
 - Estrutura `lib/` em 3 camadas: `apresentacao/`, `dominio/`, `dados/`, mais `tema/` com cores, tipografia e `ThemeData` escuro fixo.
 - Embutir a fonte Xmind e a licença OFL.
@@ -44,7 +44,7 @@ Pronto quando: testes unitários de todas as regras passam, incluindo casos de b
 
 ### Fase 2 — Dados
 
-- Banco `stotion.db` versão 1 com `habits`, `checkins` e `settings`.
+- Banco `sotion.db` versão 1 com `habits`, `checkins` e `settings`.
 - Repositório com as operações de leitura e gravação do doc 5, chaves estrangeiras ativadas e transações.
 - Mapeamento de falha de banco para erro comum, sem detalhe técnico.
 
@@ -103,7 +103,7 @@ Sem cobertura mínima obrigatória na versão 1 (TRD). `flutter analyze` sem err
 ## 5. Branches e entregas
 
 - **`test-builds`:** cada push gera pré-release `test-<data>-<run>` com o APK de teste. É onde cada fase vai para teste.
-- **`main`:** cada push gera Release `v1.0.<run>` com `stotion-<versão>.apk`. Só recebe fase considerada pronta.
+- **`main`:** cada push gera Release `v1.0.<run>` com `sotion-<versão>.apk`. Só recebe fase considerada pronta.
 - Versão do app: `build-name` = `1.0.<run>`, `build-number` = `<run>` do GitHub Actions.
 - O workflow `apk.yml` já existe e roda sozinho a cada commit.
 

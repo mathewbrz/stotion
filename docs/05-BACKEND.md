@@ -1,11 +1,11 @@
-# Stotion — Esquema do Back-end
+# Sotion — Esquema do Back-end
 
 Versão: 1.0 — 18/12/2026
 Status: aprovado
 
 ## 1. Escopo e aviso de nome
 
-O Stotion não tem servidor. Não há API, login, conta, nuvem, sincronização nem rede.
+O Sotion não tem servidor. Não há API, login, conta, nuvem, sincronização nem rede.
 
 Neste documento, "back-end" significa a **camada de dados local**: o banco SQLite no aparelho, via `sqflite`, e as regras de leitura e gravação usadas pelo app. O banco fica no diretório privado do app.
 
@@ -18,7 +18,7 @@ Neste documento, "back-end" significa a **camada de dados local**: o banco SQLit
 | Item | Valor |
 | --- | --- |
 | Tecnologia | SQLite via `sqflite` (já decidido no TRD) |
-| Nome do arquivo | `stotion.db` |
+| Nome do arquivo | `sotion.db` |
 | Local | `getDatabasesPath()` do `sqflite` (área privada do app) |
 | Versão do esquema | 1 |
 | Criação | Na primeira abertura, quando o banco ainda não existe |
@@ -183,7 +183,7 @@ O streak não é gravado no banco. Ele é calculado na camada de domínio, a par
 
 ## 12. Decisões propostas para aprovação
 
-- Nenhum servidor: "back-end" é o banco SQLite local (`stotion.db`, versão 1).
+- Nenhum servidor: "back-end" é o banco SQLite local (`sotion.db`, versão 1).
 - Três tabelas: `habits`, `checkins` e `settings`.
 - `habits`: `id`, `name`, `days_mask` (bits Seg a Dom), `created_at`, `updated_at`. Nome único sem diferenciar maiúsculas.
 - `checkins`: chave `habit_id` + `date` (`AAAA-MM-DD` local), exclusão em cascata, índice em `date`.

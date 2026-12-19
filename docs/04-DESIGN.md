@@ -1,4 +1,4 @@
-# Stotion — Briefing de Design
+# Sotion — Briefing de Design
 
 Versão: 1.3 — 18/12/2026
 Status: aprovado com revisão — fonte Xmind até chegar a tela de referência
