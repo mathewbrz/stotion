@@ -91,14 +91,33 @@ O card expandido mantém o cabeçalho do hábito e acrescenta uma visualização
 ### Ativação do card expandido
 
 - No export, cada card tem o botão `<>`/`><` no cabeçalho do card.
-- Por pedido do usuário, no app o botão `<>`/`><` fica no topo, ao lado de "Novo", e vale para todos os cards: um toque expande todos e o botão vira `><`; outro toque recolhe todos e o botão volta para `<>`.
+- Por pedido do usuário, no app o botão fica no topo, ao lado de "Novo", e vale para todos os cards: um toque expande todos e outro toque recolhe todos.
+- Por pedido do usuário, o ícone não é mais lateral (`<>`/`><`): usa setas para cima e para baixo, com um leve espaço entre elas. Expandir mostra as setas afastando-se do centro; recolher mostra as setas aproximando-se do centro.
 - Os cards não têm mais botão de expandir no próprio cabeçalho.
+
+## Animações
+
+Motion segue a skill `animate` do repo de skills (curvas fortes de saída e entrada/saída, durações abaixo de 300 ms nas interações e movimento reduzido respeitado). Tokens em `lib/apresentacao/widgets/animacoes.dart`.
+
+- **Montagem da tela:** o fundo faz fade e cada seção entra em fade + subida curta de 8 px, com atrasos progressivos entre seções (sem bloquear o toque).
+- **Cabeçalho letra por letra:** a data e a saudação aparecem letra por letra (fade por caractere), mantendo o texto completo na árvore e na largura da linha.
+- **Faixa da semana e cards:** os itens entram em cascata; cada card tem um atraso um pouco maior que o anterior.
+- **Anel de progresso:** o arco dourado cresce e o percentual conta de 0 até o valor ao abrir a tela.
+- **Interações:** toque com escala 0,97 (120 ms); check, botão de expandir/recolher, abas de período e pílulas de filtro com transição de cor/ícone (180 ms); cards expandidos usam acordeão (altura + fade, 180 ms); a lista de concluídos abre e fecha com altura + fade e o chevron gira.
+- **Movimento reduzido:** com a opção do sistema ligada, o deslocamento e a escala são removidos e ficam só os fades/transições de estado, no mesmo tempo.
+
+## Ícone do app
+
+O ícone da tela inicial usa o símbolo S escuro sobre um quadrado branco arredondado, com fundo azul-claro. Em `android/app/src/main/res/`:
+
+- `mipmap-anydpi-v26/ic_launcher.xml`: ícone adaptativo (fundo `#E8EEF9` em `values/colors.xml` e o tile branco com o S em `mipmap-*/ic_launcher_foreground.png`).
+- `mipmap-*/ic_launcher.png`: ícone legado com a imagem completa (48 a 192 px).
 
 ## Implementação no app
 
 - Tela: `lib/apresentacao/home_tela.dart`. Widgets: `lib/apresentacao/widgets/`. Tema e cores: `lib/tema/`.
 - Dados de exemplo: `lib/dados/dados_exemplo.dart` (mesmos textos, datas e números do export).
 - Fontes embutidas: Inter e Plus Jakarta Sans, com licença OFL 1.1 em `assets/fonts/`. Os arquivos são subsets (ASCII + Latin-1 + pontuação) para reduzir o tamanho do repositório.
-- O botão de check alterna o visual; a seção Concluídos abre e fecha; o seletor Semana/Mês/Ano troca a visualização de cada card; o botão `<>`/`><` do topo expande e recolhe todos os cards.
+- O botão de check alterna o visual; a seção Concluídos abre e fecha; o seletor Semana/Mês/Ano troca a visualização de cada card; o botão de setas do topo expande e recolhe todos os cards.
 - O botão "Novo" está presente como no export, mas o export não define ação para ele.
 - A linha cinza abaixo de Concluídos foi removida por pedido do usuário.

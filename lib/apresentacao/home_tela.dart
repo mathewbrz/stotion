@@ -5,6 +5,7 @@ import '../dados/modelos.dart';
 import '../tema/cores.dart';
 import '../tema/tema.dart';
 import 'widgets/anel_progresso.dart';
+import 'widgets/animacoes.dart';
 import 'widgets/botoes.dart';
 import 'widgets/fundo_pontos.dart';
 import 'widgets/habito_card.dart';
@@ -60,7 +61,9 @@ class _HomeTelaState extends State<HomeTela> {
       backgroundColor: Cores.fundo,
       body: Stack(
         children: [
-          const Positioned.fill(child: FundoPontos()),
+          const Positioned.fill(
+            child: EntradaSuave(duracao: Duration(milliseconds: 320), child: FundoPontos()),
+          ),
           SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
@@ -71,15 +74,27 @@ class _HomeTelaState extends State<HomeTela> {
                   const SizedBox(height: 18),
                   _construirSemana(),
                   const SizedBox(height: 18),
-                  _construirProgresso(),
+                  EntradaSuave(
+                    atraso: const Duration(milliseconds: 420),
+                    child: _construirProgresso(),
+                  ),
                   const SizedBox(height: 18),
-                  _construirPeriodo(),
+                  EntradaSuave(
+                    atraso: const Duration(milliseconds: 480),
+                    child: _construirPeriodo(),
+                  ),
                   const SizedBox(height: 10),
-                  _construirFiltros(),
+                  EntradaSuave(
+                    atraso: const Duration(milliseconds: 540),
+                    child: _construirFiltros(),
+                  ),
                   const SizedBox(height: 18),
                   _construirLista(),
                   const SizedBox(height: 20),
-                  _construirConcluidos(),
+                  EntradaSuave(
+                    atraso: const Duration(milliseconds: 780),
+                    child: _construirConcluidos(),
+                  ),
                 ],
               ),
             ),
@@ -97,41 +112,46 @@ class _HomeTelaState extends State<HomeTela> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                dataPorExtenso,
-                style: estiloInter(
-                  tamanho: 12,
-                  peso: FontWeight.w500,
-                  cor: Cores.textoSecundario,
-                  espacamento: 0.12,
-                ),
+              TextoLetraPorLetra(
+                [
+                  TrechoTexto(
+                    dataPorExtenso,
+                    estiloInter(
+                      tamanho: 12,
+                      peso: FontWeight.w500,
+                      cor: Cores.textoSecundario,
+                      espacamento: 0.12,
+                    ),
+                  ),
+                ],
+                atraso: const Duration(milliseconds: 120),
               ),
               const SizedBox(height: 4),
-              Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(
-                      text: saudacao,
-                      style: estiloJakarta(
-                        tamanho: 22,
-                        peso: FontWeight.w500,
-                        cor: Cores.textoSecundario,
-                        altura: 1.2,
-                        espacamento: -0.44,
-                      ),
+              TextoLetraPorLetra(
+                [
+                  TrechoTexto(
+                    saudacao,
+                    estiloJakarta(
+                      tamanho: 22,
+                      peso: FontWeight.w500,
+                      cor: Cores.textoSecundario,
+                      altura: 1.2,
+                      espacamento: -0.44,
                     ),
-                    TextSpan(
-                      text: ' $nomeUsuario',
-                      style: estiloJakarta(
-                        tamanho: 22,
-                        peso: FontWeight.w700,
-                        cor: Cores.textoPrincipal,
-                        altura: 1.2,
-                        espacamento: -0.44,
-                      ),
+                  ),
+                  TrechoTexto(
+                    ' $nomeUsuario',
+                    estiloJakarta(
+                      tamanho: 22,
+                      peso: FontWeight.w700,
+                      cor: Cores.textoPrincipal,
+                      altura: 1.2,
+                      espacamento: -0.44,
                     ),
-                  ],
-                ),
+                  ),
+                ],
+                atraso: const Duration(milliseconds: 840),
+                passo: const Duration(milliseconds: 22),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -139,20 +159,23 @@ class _HomeTelaState extends State<HomeTela> {
           ),
         ),
         const SizedBox(width: 12),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            BotaoIcone(
-              icone: _todosExpandidos ? Icones.recolher : Icones.expandir,
-              onTap: () =>
-                  setState(() => _todosExpandidos = !_todosExpandidos),
-              rotulo: _todosExpandidos
-                  ? 'Recolher todos os cards'
-                  : 'Expandir todos os cards',
-            ),
-            const SizedBox(width: 8),
-            BotaoNovo(onTap: () {}),
-          ],
+        EntradaSuave(
+          atraso: const Duration(milliseconds: 240),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              BotaoIcone(
+                icone: _todosExpandidos ? Icones.recolher : Icones.expandir,
+                onTap: () =>
+                    setState(() => _todosExpandidos = !_todosExpandidos),
+                rotulo: _todosExpandidos
+                    ? 'Recolher todos os cards'
+                    : 'Expandir todos os cards',
+              ),
+              const SizedBox(width: 8),
+              BotaoNovo(onTap: () {}),
+            ],
+          ),
         ),
       ],
     );
@@ -164,11 +187,15 @@ class _HomeTelaState extends State<HomeTela> {
         for (var i = 0; i < diasSemanaNumeros.length; i++) ...[
           if (i > 0) const SizedBox(width: 6),
           Expanded(
-            child: _ItemSemana(
-              dia: diasSemanaNumeros[i],
-              nome: diasSemanaNomes[i],
-              hoje: diasSemanaNumeros[i] == hojeDia,
-              futuro: diasSemanaNumeros[i] > hojeDia,
+            child: EntradaSuave(
+              key: ValueKey('dia-semana-$i'),
+              atraso: Duration(milliseconds: 320 + i * 35),
+              child: _ItemSemana(
+                dia: diasSemanaNumeros[i],
+                nome: diasSemanaNomes[i],
+                hoje: diasSemanaNumeros[i] == hojeDia,
+                futuro: diasSemanaNumeros[i] > hojeDia,
+              ),
             ),
           ),
         ],
@@ -289,27 +316,26 @@ class _HomeTelaState extends State<HomeTela> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (var i = 0; i < principais.length; i++) ...[
+        for (final (i, habito) in principais.indexed) ...[
           if (i > 0) const SizedBox(height: 10),
-          Builder(
-            builder: (context) {
-              final habito = principais[i];
-              return HabitoCard(
-                key: ValueKey('card-${habito.id}'),
-                habito: habito,
-                periodo: _periodo,
-                expandido: _todosExpandidos,
-                marcado: _checks[habito.id]!,
-                diasSemana: _diasSemana[habito.id]!,
-                diasMes: _diasMes[habito.id]!,
-                onToggleCheck: () => setState(
-                  () => _checks[habito.id] = !_checks[habito.id]!,
-                ),
-                onToggleDiaSemana: (dia) =>
-                    _alternarDia(_diasSemana, habito.id, dia),
-                onToggleDiaMes: (dia) => _alternarDia(_diasMes, habito.id, dia),
-              );
-            },
+          EntradaSuave(
+            key: ValueKey('entrada-${habito.id}'),
+            atraso: Duration(milliseconds: 620 + i * 60),
+            child: HabitoCard(
+              key: ValueKey('card-${habito.id}'),
+              habito: habito,
+              periodo: _periodo,
+              expandido: _todosExpandidos,
+              marcado: _checks[habito.id]!,
+              diasSemana: _diasSemana[habito.id]!,
+              diasMes: _diasMes[habito.id]!,
+              onToggleCheck: () => setState(
+                () => _checks[habito.id] = !_checks[habito.id]!,
+              ),
+              onToggleDiaSemana: (dia) =>
+                  _alternarDia(_diasSemana, habito.id, dia),
+              onToggleDiaMes: (dia) => _alternarDia(_diasMes, habito.id, dia),
+            ),
           ),
         ],
       ],
@@ -334,7 +360,8 @@ class _HomeTelaState extends State<HomeTela> {
                 children: [
                   AnimatedRotation(
                     turns: _concluidosAbertos ? 0 : -0.25,
-                    duration: const Duration(milliseconds: 180),
+                    duration: Movimento.duracaoEstado,
+                    curve: Movimento.saida,
                     child: const Icone(
                       Icones.chevronDown,
                       cor: Cores.textoTerciario,
@@ -357,25 +384,38 @@ class _HomeTelaState extends State<HomeTela> {
             ),
           ),
         ),
-        if (_concluidosAbertos) ...[
-          const SizedBox(height: 8),
-          for (var i = 0; i < concluidos.length; i++) ...[
-            if (i > 0) const SizedBox(height: 10),
-            Builder(
-              builder: (context) {
-                final habito = concluidos[i];
-                return HabitoCardConcluido(
-                  key: ValueKey('concluido-${habito.id}'),
-                  habito: habito,
-                  marcado: _checks[habito.id]!,
-                  onToggleCheck: () => setState(
-                    () => _checks[habito.id] = !_checks[habito.id]!,
+        AnimatedSize(
+          duration: movimentoReduzido(context)
+              ? Duration.zero
+              : Movimento.duracaoEstado,
+          curve: Movimento.saida,
+          alignment: Alignment.topCenter,
+          clipBehavior: Clip.hardEdge,
+          child: _concluidosAbertos
+              ? Aparecer(
+                  key: const ValueKey('concluidos'),
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final (i, habito) in concluidos.indexed) ...[
+                          if (i > 0) const SizedBox(height: 10),
+                          HabitoCardConcluido(
+                            key: ValueKey('concluido-${habito.id}'),
+                            habito: habito,
+                            marcado: _checks[habito.id]!,
+                            onToggleCheck: () => setState(
+                              () => _checks[habito.id] = !_checks[habito.id]!,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
                   ),
-                );
-              },
-            ),
-          ],
-        ],
+                )
+              : const SizedBox(width: double.infinity),
+        ),
       ],
     );
   }
@@ -477,7 +517,9 @@ class _BotaoPeriodo extends StatelessWidget {
     return Toque(
       rotulo: rotulo,
       onTap: onTap,
-      child: Container(
+      child: AnimatedContainer(
+        duration: Movimento.duracaoEstado,
+        curve: Movimento.saida,
         height: 34,
         alignment: Alignment.center,
         decoration: BoxDecoration(
@@ -515,7 +557,9 @@ class _PilulaFiltro extends StatelessWidget {
     return Toque(
       rotulo: rotulo,
       onTap: onTap,
-      child: Container(
+      child: AnimatedContainer(
+        duration: Movimento.duracaoEstado,
+        curve: Movimento.saida,
         height: 26,
         padding: const EdgeInsets.symmetric(horizontal: 8),
         alignment: Alignment.center,

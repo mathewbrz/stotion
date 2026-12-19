@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../tema/cores.dart';
 import '../../tema/tema.dart';
+import 'animacoes.dart';
 import 'icones.dart';
 import 'toque.dart';
 
@@ -27,7 +28,9 @@ class BotaoCheck extends StatelessWidget {
     return Toque(
       rotulo: rotulo,
       onTap: onTap,
-      child: Container(
+      child: AnimatedContainer(
+        duration: Movimento.duracaoEstado,
+        curve: Movimento.saida,
         width: 28,
         height: 28,
         alignment: Alignment.center,
@@ -39,10 +42,24 @@ class BotaoCheck extends StatelessWidget {
             width: 1,
           ),
         ),
-        child: Icone(
-          icone,
-          cor: marcado ? Cores.fundo : Cores.iconeBotaoCheck,
-          tamanho: tamanhoIcone,
+        child: AnimatedSwitcher(
+          duration: Movimento.duracaoEstado,
+          switchInCurve: Movimento.saida,
+          switchOutCurve: Movimento.saida,
+          transitionBuilder: (child, anim) {
+            final fade = FadeTransition(opacity: anim, child: child);
+            if (movimentoReduzido(context)) return fade;
+            return ScaleTransition(
+              scale: Tween<double>(begin: 0.9, end: 1).animate(anim),
+              child: fade,
+            );
+          },
+          child: Icone(
+            icone,
+            key: ValueKey<bool>(marcado),
+            cor: marcado ? Cores.fundo : Cores.iconeBotaoCheck,
+            tamanho: tamanhoIcone,
+          ),
         ),
       ),
     );
@@ -73,7 +90,9 @@ class BotaoIcone extends StatelessWidget {
     return Toque(
       rotulo: rotulo,
       onTap: onTap,
-      child: Container(
+      child: AnimatedContainer(
+        duration: Movimento.duracaoEstado,
+        curve: Movimento.saida,
         width: tamanho,
         height: tamanho,
         alignment: Alignment.center,
@@ -88,7 +107,25 @@ class BotaoIcone extends StatelessWidget {
             width: 1,
           ),
         ),
-        child: Icone(icone, cor: Cores.icone, tamanho: tamanhoIcone),
+        child: AnimatedSwitcher(
+          duration: Movimento.duracaoEstado,
+          switchInCurve: Movimento.saida,
+          switchOutCurve: Movimento.saida,
+          transitionBuilder: (child, anim) {
+            final fade = FadeTransition(opacity: anim, child: child);
+            if (movimentoReduzido(context)) return fade;
+            return ScaleTransition(
+              scale: Tween<double>(begin: 0.9, end: 1).animate(anim),
+              child: fade,
+            );
+          },
+          child: Icone(
+            icone,
+            key: ValueKey<String>(icone.paths.join('|')),
+            cor: Cores.icone,
+            tamanho: tamanhoIcone,
+          ),
+        ),
       ),
     );
   }

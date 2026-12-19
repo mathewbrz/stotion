@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../dados/modelos.dart';
 import '../../tema/cores.dart';
 import '../../tema/tema.dart';
+import 'animacoes.dart';
 import 'botoes.dart';
 import 'icones.dart';
 import 'streak_badge.dart';
@@ -35,24 +36,16 @@ class HabitoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final conteudo = <Widget>[
-      _CabecalhoHabito(
-        habito: habito,
-        mostrarProgresso: expandido,
-        marcado: marcado,
-        onToggleCheck: onToggleCheck,
-      ),
-    ];
-
+    final extra = <Widget>[];
     if (expandido) {
-      conteudo
+      extra
         ..add(const SizedBox(height: 12))
         ..add(const ColoredBox(color: Cores.divisor, child: SizedBox(height: 1)))
         ..add(const SizedBox(height: 12));
 
       switch (periodo) {
         case Periodo.semana:
-          conteudo
+          extra
             ..add(VisualizacaoSemana(
               feitos: diasSemana,
               onToggle: onToggleDiaSemana,
@@ -63,7 +56,7 @@ class HabitoCard extends StatelessWidget {
               resto: ' dias na semana',
             ));
         case Periodo.mes:
-          conteudo
+          extra
             ..add(VisualizacaoMes(feitos: diasMes, onToggle: onToggleDiaMes))
             ..add(const SizedBox(height: 12))
             ..add(RodapeExpandido(
@@ -71,7 +64,7 @@ class HabitoCard extends StatelessWidget {
               resto: ' dias no mês',
             ));
         case Periodo.ano:
-          conteudo
+          extra
             ..add(VisualizacaoAno(estados: habito.ano))
             ..add(const SizedBox(height: 12))
             ..add(RodapeExpandido(
@@ -80,28 +73,66 @@ class HabitoCard extends StatelessWidget {
               resto: ' dias concluídos',
             ));
       }
-    } else if (periodo == Periodo.mes) {
-      conteudo
+    }
+
+    final compacto = <Widget>[];
+    if (!expandido && periodo == Periodo.mes) {
+      compacto
         ..add(const SizedBox(height: 11))
         ..add(FaixaMesCompacta(feitos: diasMes));
-    } else if (periodo == Periodo.ano) {
-      conteudo
+    } else if (!expandido && periodo == Periodo.ano) {
+      compacto
         ..add(const SizedBox(height: 11))
         ..add(const RetangulosAnoCompacto());
     }
 
-    return Container(
-      decoration: BoxDecoration(
-        color: Cores.superficieCard,
-        borderRadius: const BorderRadius.all(Radius.circular(14)),
-        border: Border.all(color: Cores.bordaCard, width: 1),
-      ),
-      padding: expandido
-          ? const EdgeInsets.fromLTRB(14, 12, 14, 14)
-          : const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: conteudo,
+    return AnimatedSize(
+      duration: movimentoReduzido(context)
+          ? Duration.zero
+          : Movimento.duracaoEstado,
+      curve: Movimento.saida,
+      alignment: Alignment.topCenter,
+      clipBehavior: Clip.hardEdge,
+      child: Container(
+        decoration: BoxDecoration(
+          color: Cores.superficieCard,
+          borderRadius: const BorderRadius.all(Radius.circular(14)),
+          border: Border.all(color: Cores.bordaCard, width: 1),
+        ),
+        padding: expandido
+            ? const EdgeInsets.fromLTRB(14, 12, 14, 14)
+            : const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _CabecalhoHabito(
+              habito: habito,
+              mostrarProgresso: expandido,
+              marcado: marcado,
+              onToggleCheck: onToggleCheck,
+            ),
+            if (extra.isNotEmpty)
+              KeyedSubtree(
+                key: ValueKey('extra-${periodo.name}'),
+                child: Aparecer(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: extra,
+                  ),
+                ),
+              ),
+            if (compacto.isNotEmpty)
+              KeyedSubtree(
+                key: ValueKey('compacto-${periodo.name}'),
+                child: Aparecer(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: compacto,
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

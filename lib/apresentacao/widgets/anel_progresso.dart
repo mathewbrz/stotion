@@ -5,9 +5,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../tema/cores.dart';
 import '../../tema/tema.dart';
+import 'animacoes.dart';
 
 /// Anel de progresso de 84 x 84 com o arco dourado da referência.
-class AnelProgresso extends StatelessWidget {
+class AnelProgresso extends StatefulWidget {
   const AnelProgresso({
     super.key,
     required this.progresso,
@@ -18,45 +19,93 @@ class AnelProgresso extends StatelessWidget {
   final int percentual;
 
   @override
+  State<AnelProgresso> createState() => _AnelProgressoState();
+}
+
+class _AnelProgressoState extends State<AnelProgresso>
+    with SingleTickerProviderStateMixin {
+  static const Duration _atraso = Duration(milliseconds: 520);
+  static const Duration _duracao = Duration(milliseconds: 600);
+  static const int _atrasoMicros = 520000;
+  static const int _duracaoMicros = 600000;
+
+  late final AnimationController _controlador;
+
+  @override
+  void initState() {
+    super.initState();
+    _controlador = AnimationController(
+      vsync: this,
+      duration: _atraso + _duracao,
+    )..forward();
+  }
+
+  @override
+  void dispose() {
+    _controlador.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 84,
-      height: 84,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Positioned.fill(
-            child: CustomPaint(painter: _AnelPainter(progresso: progresso)),
-          ),
-          Transform.translate(
-            offset: const Offset(0, -1),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  '$percentual',
-                  style: estiloJakarta(
-                    tamanho: 22,
-                    peso: FontWeight.w500,
-                    espacamento: -0.66,
-                    altura: 1,
-                  ),
+    final reduzido = movimentoReduzido(context);
+    return AnimatedBuilder(
+      animation: _controlador,
+      builder: (context, _) {
+        final double parte;
+        if (reduzido || _controlador.isCompleted) {
+          parte = 1;
+        } else {
+          final micros =
+              (_controlador.value * (_atrasoMicros + _duracaoMicros)).round();
+          final t =
+              ((micros - _atrasoMicros) / _duracaoMicros).clamp(0.0, 1.0);
+          parte = Movimento.saida.transform(t);
+        }
+        final progresso = widget.progresso.clamp(0.0, 1.0) * parte;
+        final percentual = (widget.percentual * parte).round();
+        return SizedBox(
+          width: 84,
+          height: 84,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Positioned.fill(
+                child: CustomPaint(
+                  painter: _AnelPainter(progresso: progresso),
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  '%',
-                  style: estiloInter(
-                    tamanho: 10,
-                    peso: FontWeight.w500,
-                    cor: Cores.textoTerciario,
-                    altura: 1,
-                  ),
+              ),
+              Transform.translate(
+                offset: const Offset(0, -1),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      '$percentual',
+                      style: estiloJakarta(
+                        tamanho: 22,
+                        peso: FontWeight.w500,
+                        espacamento: -0.66,
+                        altura: 1,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '%',
+                      style: estiloInter(
+                        tamanho: 10,
+                        peso: FontWeight.w500,
+                        cor: Cores.textoTerciario,
+                        altura: 1,
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

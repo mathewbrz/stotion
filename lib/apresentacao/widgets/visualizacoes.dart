@@ -4,6 +4,7 @@ import '../../dados/dados_exemplo.dart';
 import '../../dados/modelos.dart';
 import '../../tema/cores.dart';
 import '../../tema/tema.dart';
+import 'animacoes.dart';
 import 'toque.dart';
 
 const List<String> _nomesDiasSemana = [
@@ -115,7 +116,9 @@ class _DiaSemana extends StatelessWidget {
         Toque(
           rotulo: '$nome $dia${feito ? ', concluído' : ', não concluído'}',
           onTap: onTap,
-          child: Container(
+          child: AnimatedContainer(
+            duration: Movimento.duracaoEstado,
+            curve: Movimento.saida,
             width: 34,
             height: 34,
             alignment: Alignment.center,
@@ -303,7 +306,9 @@ class _CelulaMes extends StatelessWidget {
     return Toque(
       rotulo: '$dia de dezembro${feito ? ', concluído' : ''}',
       onTap: onTap,
-      child: Container(
+      child: AnimatedContainer(
+        duration: Movimento.duracaoEstado,
+        curve: Movimento.saida,
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: fundo,

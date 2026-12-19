@@ -73,18 +73,24 @@ abstract final class Icones {
     strokeWidth: 1.8,
   );
 
-  /// Botão de expandir: `< >` (setas para fora).
+  /// Botão de expandir: setas para cima e para baixo, afastando-se do centro.
   static const expandir = DefinicaoIcone(
-    paths: ['M9 18L3 12L9 6M15 6L21 12L15 18'],
-    viewBox: 24,
-    strokeWidth: 1.8,
+    paths: [
+      'M4.5 6.25L8 2.5L11.5 6.25',
+      'M4.5 9.75L8 13.5L11.5 9.75',
+    ],
+    viewBox: 16,
+    strokeWidth: 1.6,
   );
 
-  /// Botão de recolher: `> <` (setas para dentro).
+  /// Botão de recolher: setas para cima e para baixo, aproximando-se do centro.
   static const recolher = DefinicaoIcone(
-    paths: ['M3 6L9 12L3 18M21 6L15 12L21 18'],
-    viewBox: 24,
-    strokeWidth: 1.8,
+    paths: [
+      'M4.5 2.5L8 6.25L11.5 2.5',
+      'M4.5 13.5L8 9.75L11.5 13.5',
+    ],
+    viewBox: 16,
+    strokeWidth: 1.6,
   );
 
   static const check16 = DefinicaoIcone(
