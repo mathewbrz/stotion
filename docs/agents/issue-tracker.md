@@ -1,6 +1,6 @@
 # Issue tracker: GitHub
 
-Issues e specs deste repo vivem nas GitHub Issues (`mathewbrz/stotion`).
+Issues e specs deste repo vivem nas GitHub Issues (`mathewbrz/Sotion`).
 
 ## Convenções
 

@@ -1,4 +1,4 @@
-# Stotion — Design da home
+# Sotion — Design da home
 
 Referência visual enviada do Stitch em 18/12/2026. As telas HTML ficam em `stitch-home/` e não devem ser removidas até um pedido explícito. Este arquivo guarda o resumo do que elas mostram. Os símbolos originais estão embutidos nas telas HTML de `stitch-home/`.
 

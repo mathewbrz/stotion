@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:stotion/apresentacao/widgets/botoes.dart';
-import 'package:stotion/main.dart';
+import 'package:sotion/apresentacao/widgets/botoes.dart';
+import 'package:sotion/main.dart';
 
 void main() {
   testWidgets('home segue a referência e alterna período e card expandido',
@@ -10,7 +10,7 @@ void main() {
     tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(const StotionApp());
+    await tester.pumpWidget(const SotionApp());
     await tester.pumpAndSettle();
 
     expect(find.text('Sexta-feira, 18 de dezembro'), findsOneWidget);

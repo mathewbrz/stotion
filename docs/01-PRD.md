@@ -1,11 +1,11 @@
-# Stotion — PRD (Requisitos do Produto)
+# Sotion — PRD (Requisitos do Produto)
 
 Versão: 1.2 — 18/12/2026
 Status: aprovado com revisão
 
 ## 1. Resumo
 
-Stotion é um app Android nativo de habit tracker. O usuário cria hábitos, escolhe os dias da semana de cada hábito, marca o check-in do dia e acompanha a sequência de dias concluídos (streak).
+Sotion é um app Android nativo de habit tracker. O usuário cria hábitos, escolhe os dias da semana de cada hábito, marca o check-in do dia e acompanha a sequência de dias concluídos (streak).
 
 - Plataforma: Android nativo, Flutter + Dart.
 - Idioma: português do Brasil.
@@ -16,7 +16,7 @@ Stotion é um app Android nativo de habit tracker. O usuário cria hábitos, esc
 
 ## 2. Problema
 
-Quem quer criar um hábito tem dificuldade de manter a constância. Apps de hábito costumam ter contas, nuvem, assinatura e telas demais. O Stotion resolve isso com um fluxo curto: abrir, ver o que é do dia, marcar e ver a sequência.
+Quem quer criar um hábito tem dificuldade de manter a constância. Apps de hábito costumam ter contas, nuvem, assinatura e telas demais. O Sotion resolve isso com um fluxo curto: abrir, ver o que é do dia, marcar e ver a sequência.
 
 ## 3. Para quem é
 

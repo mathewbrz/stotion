@@ -39,7 +39,7 @@ TextStyle estiloJakarta({
   );
 }
 
-ThemeData temaStotion() {
+ThemeData temaSotion() {
   const esquema = ColorScheme.dark(
     primary: Cores.textoPrincipal,
     onPrimary: Cores.fundo,

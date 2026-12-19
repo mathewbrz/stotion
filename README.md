@@ -1,4 +1,4 @@
-# Stotion
+# Sotion
 
 Habit tracker Android nativo, feito em Flutter + Dart.
 

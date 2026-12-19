@@ -16,18 +16,18 @@ void main() {
       systemNavigationBarIconBrightness: Brightness.light,
     ),
   );
-  runApp(const StotionApp());
+  runApp(const SotionApp());
 }
 
-class StotionApp extends StatelessWidget {
-  const StotionApp({super.key});
+class SotionApp extends StatelessWidget {
+  const SotionApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Stotion',
+      title: 'Sotion',
       debugShowCheckedModeBanner: false,
-      theme: temaStotion(),
+      theme: temaSotion(),
       home: const HomeTela(),
     );
   }

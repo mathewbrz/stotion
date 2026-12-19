@@ -1,4 +1,4 @@
-# Stotion — Fluxo do App
+# Sotion — Fluxo do App
 
 Versão: 1.3 — 18/12/2026
 Status: **EM CONSTRUÇÃO** — escopo atual: apenas a tela principal Hábitos.
